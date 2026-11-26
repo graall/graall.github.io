@@ -1069,6 +1069,22 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-file-code me-2"></i>Import from a YAML File <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>A configuration can also come as a file instead of over MQTT: <strong>Import from file</strong> reads a YAML with brokers, groups, widgets, parameters, scripts and scenes.</p>
+                        <ul>
+                            <li>After picking the file, the same change-review screen appears as for a configuration received over the network &mdash; with "Merge" and "Replace all" modes</li>
+                            <li>Problems are reported before anything is applied: duplicate names, invalid structure, a parameter whose broker is not found (such a parameter is skipped with a warning; a broker name matching several brokers aborts the import)</li>
+                            <li>Strict mode: unknown keys are rejected, with the line number</li>
+                        </ul>
+                        <div class="highlight small">
+                            <i class="fas fa-lightbulb text-warning me-1"></i> A handy way to move a dashboard between devices without a broker in between: write the configuration as text, open the file on another device, review and apply.
+                        </div>
+                        <p>You don't have to write the YAML yourself: give your AI assistant (ChatGPT, Gemini or another) this <a href="yaml-config-spec.md"><strong>YAML format specification</strong></a>, and it will compose a ready configuration file for you to import.</p>
+                    </div>
+                </div>
             </section>
 
             <!-- 13. Interface Settings -->
