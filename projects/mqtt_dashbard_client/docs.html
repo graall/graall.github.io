@@ -342,6 +342,20 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card doc-card mt-3">
+                    <div class="card-header"><i class="fas fa-code-branch me-2"></i>MQTT Version <span class="badge badge-premium ms-2">PREMIUM</span> <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>In the broker's additional parameters you can pick the protocol version: <strong>MQTT 3.1.1</strong> (default) or <strong>MQTT 5.0</strong>. The version is selected with radio buttons; connecting over MQTT 5.0 requires Premium.</p>
+                        <ul>
+                            <li>If the broker does not accept 5.0, the app shows a clear error: "The broker did not accept MQTT 5.0", with a hint to choose 3.1.1 in the additional parameters</li>
+                            <li>The version can be changed on a connected broker — the app rebuilds the client and reconnects</li>
+                            <li>With MQTT 5, subscriptions use subscription identifiers: copies of one message are routed by their filters more precisely</li>
+                            <li>A broker's refusal to publish is shown in the interface as a readable message</li>
+                            <li>The chosen version is included in backups and in config sharing</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
 
             <!-- 2. Broker Endpoints -->
@@ -454,6 +468,20 @@
                     </div>
                 </div>
 
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-check-double me-2"></i>Command Confirmed by the Device <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>When the device replies with the value that matches the sent command, the command counts as confirmed: a green checkmark appears in the top bar for a few seconds. You can see the message arrived and the device accepted it.</p>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-arrow-trend-up me-2"></i>Trend on the Card <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>Next to a sensor value on the widget card you can show an arrow of rise/fall and the average over the period. Configured in "Chart view" of the parameter editor (off by default).</p>
+                    </div>
+                </div>
+
                 <div class="widget-type-list" id="widgetConfigAccordion">
                     <div class="widget-type-item">
                         <a class="widget-type-link" data-bs-toggle="collapse" href="#configText" role="button" aria-expanded="false">
@@ -471,6 +499,7 @@
                                 <div class="highlight small">
                                     <i class="fas fa-lightbulb text-warning me-1"></i> <strong>Example:</strong> Sensor publishes <kbd>{"status": "Door open"}</kbd>. JsonPath: <kbd>$.status</kbd> → displays "Door open".
                                 </div>
+                                <p class="mt-2"><strong>State list</strong> &mdash; like on a Switch: known text values can get a label, an icon and a color. When the received text matches a state's value, the tile and details show its icon and label. There can be any number of states, none at all is fine &mdash; without them the parameter shows the text as is. State values are also offered as suggestions in scripts and when sending.</p>
                             </div>
                         </div>
                     </div>
@@ -595,10 +624,30 @@
                                     <li><strong>Decimal Places</strong> — number of displayed decimal digits</li>
                                     <li><strong><a href="#data-processing">JsonPath / Regex</a></strong> — extract number from payload</li>
                                     <li><strong><a href="#prefix-suffix">Prefix / Suffix</a></strong> — for units of measurement (e.g. <kbd>°C</kbd>)</li>
+                                    <li><strong>Multiplier and offset</strong> &mdash; displayed value = received &times; multiplier + offset. Handy for converting readings into convenient units; sending from a regulator, a script or a scene converts the value back</li>
+                                    <li><strong>Value formula</strong> &mdash; next to JsonPath: bitwise AND with a mask (<kbd>x &amp; 8</kbd>) or division by a constant (<kbd>x / 1000</kbd>). A value of only zeros and ones is read as a bitmask: the first character is the lowest bit</li>
                                 </ol>
                                 <div class="highlight small">
                                     <i class="fas fa-lightbulb text-warning me-1"></i> <strong>Example:</strong> Sensor publishes <kbd>{"temperature": 25.5}</kbd>. JsonPath: <kbd>$.temperature</kbd>, decimal places: 1, suffix: <kbd>°C</kbd> → "25.5°C".
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-type-item">
+                        <a class="widget-type-link" data-bs-toggle="collapse" href="#configChart" role="button" aria-expanded="false">
+                            <strong>Chart</strong> &mdash; sparkline of recent values <span class="badge bg-success ms-1">NEW</span>
+                        </a>
+                        <div class="collapse" id="configChart" data-bs-parent="#widgetConfigAccordion">
+                            <div class="widget-type-details">
+                                <p>The <strong>Chart</strong> type shows a line of recent values instead of the number &mdash; the trend at a glance. It is a read-only type: sending is not available.</p>
+                                <p><strong>Configuration:</strong></p>
+                                <ol>
+                                    <li><strong>Subscription Topic</strong> &mdash; receive numeric data</li>
+                                    <li><strong><a href="#data-processing">JsonPath / Regex</a></strong> &mdash; extract the number from the payload</li>
+                                    <li>The line's look follows the parameter's <a href="#charts">chart settings</a></li>
+                                </ol>
+                                <p>The sparkline appears on the dashboard card and on the home screen widget.</p>
                             </div>
                         </div>
                     </div>
@@ -639,7 +688,7 @@
                                 <ol>
                                     <li><strong>Send Topic</strong> — send the selected color</li>
                                     <li><strong>Subscription Topic</strong> — receive current device color</li>
-                                    <li><strong>Format</strong> — HEX (<kbd>#FF5A30</kbd>), RGB (<kbd>[255, 90, 48]</kbd>) or HSV (<kbd>[12, 0.81, 1.00]</kbd>)</li>
+                                    <li><strong>Format</strong> — HEX (<kbd>#FF5A30</kbd>), RGB (<kbd>[255, 90, 48]</kbd>), HSV (<kbd>[12, 0.81, 1.00]</kbd>) or XY <span class="badge badge-premium ms-1">PREMIUM</span> — the CIE xy format for bulbs that take color coordinates instead of RGB</li>
                                     <li><strong><a href="#data-processing">JsonPath</a></strong> — extract color from JSON</li>
                                 </ol>
                             </div>
@@ -803,8 +852,9 @@
                             <li>Enter the group <strong>Name</strong> and tap <strong>Done</strong></li>
                             <li>To move a widget to another group, open the widget for editing and pick the desired <strong>Widget Group</strong></li>
                         </ol>
-                        <p>On the main screen, groups are shown as section headers: tapping a header collapses or expands the group. On the <strong>Groups</strong> tab the list can be sorted manually, by name, or by widget count.</p>
-                        <p>In Settings &rarr; Interface &rarr; "Groups on the Home screen" you can switch to the "Chips" view: one group at a time, switched via chips at the top (including "All"). The "List" view keeps all groups in a row.</p>
+                        <p>On the main screen, groups are shown as section headers: tapping a header collapses or expands the group. While a group is collapsed, its header blinks if any parameter inside goes over its limits, and collapsed groups move to the end of the list. On the <strong>Groups</strong> tab the list can be sorted manually, by name, or by widget count.</p>
+                        <p>The <strong>"Chips"</strong> view is on by default: one group at a time, switched via chips at the top (including "All"). Empty groups are dimmed on the "All" chip; a <strong>+</strong> chip at the end of the row opens new group creation. Long-pressing a chip opens the group's menu &mdash; rename and delete. The "List" view keeps all groups in a row.</p>
+                        <p>On wide screens (tablet, TV) groups are distributed across two columns &mdash; the "Layout on wide screens" setting brings back a single column.</p>
                     </div>
                 </div>
             </section>
@@ -822,7 +872,8 @@
                             <li>Tap <strong>+</strong> in the top right corner and choose <strong>Create Script</strong></li>
                             <li>Configure the <strong>triggers</strong>:
                                 <ul>
-                                    <li><strong>Widget</strong> — fires on the value of a selected widget parameter: equals, not equals, greater than, less than. The topic comes from that parameter's own settings</li>
+                                    <li><strong>Widget</strong> — fires on the value of a selected widget parameter: equals, not equals, greater than, less than, and for text — "contains" (case-insensitive). The topic comes from that parameter's own settings</li>
+                                    <li><strong>By Schedule</strong> — runs at the chosen time on the chosen days of the week; works outside the app via the system alarm</li>
                                     <li><strong>App Start</strong> — runs when the application starts or returns to the screen</li>
                                     <li><strong>Logical Block</strong> — combines several conditions</li>
                                 </ul>
@@ -857,6 +908,42 @@
                             <i class="fas fa-info-circle text-info me-1"></i> Both fields are Premium. Without a subscription the condition fires at once and again as soon as it stops being true; if the subscription ends during the countdown, the script fires immediately.
                         </div>
                     </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-clock me-2"></i>"By Schedule" Condition <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>A third trigger type: the script runs at the chosen time on the chosen days of the week &mdash; "every day at 8:00", "weekdays only at 18:30". It works outside the app: the time raises the system alarm, so the script fires even when the app is closed.</p>
+                        <p>The schedule is visible on the condition card: "Mon, Wed at 08:00". "Never" disables firing without deleting the condition.</p>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-text-width me-2"></i>"Contains" Condition <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>A value-based condition can compare text: it fires when the received text <strong>contains</strong> the given word or phrase, case-insensitive. Useful for text statuses &mdash; for example, fire on "error" anywhere inside an arbitrary message.</p>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-bell me-2"></i>Push Notifications: Placeholders and Repeats <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>Placeholders</strong> &mdash; the push text can include fields of the latest message from the parameters in the script's conditions: <kbd>{battery_level}</kbd>, nested &mdash; <kbd>{status.level}</kbd></li>
+                            <li><strong>Repeated notifications</strong> &mdash; the "Notify on every new condition match" toggle in the push action settings. By default a new notification is not shown while the previous one is still in the tray; with the toggle on, every new match alerts again</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-layer-group me-2"></i>Script Groups, Duplication and Test Run <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>Groups</strong> &mdash; scripts and scenes can be combined into groups: the tab gets chip filters per group, and a group has its own actions (rename, delete together with its content)</li>
+                            <li><strong>Duplication</strong> &mdash; long-pressing a script opens a context menu with a duplicate action: a copy with all conditions and actions</li>
+                            <li><strong>"Test" button</strong> &mdash; in the script editor it runs the script's actions right away, exactly as they are currently set in the editor, without saving: handy for checking commands without waiting for a real trigger</li>
+                        </ul>
+                    </div>
                 </div>            </section>
 
             <!-- 9. Scenes -->
@@ -890,7 +977,7 @@
                             <li>Select the <strong>Widget Group</strong></li>
                             <li>Select the <strong>Widget</strong></li>
                             <li>Select the widget <strong>Parameter</strong></li>
-                            <li>Enter the <strong>Send Value</strong> — for switches, dropdown lists, buttons and regulators, suggestions from the parameter settings are offered</li>
+                            <li>Enter the <strong>Send Value</strong> — for switches, dropdown lists, buttons and regulators, suggestions from the parameter settings are offered; for binary parameters, values that were already sent appear among the suggestions as well</li>
                             <li>Tap <strong>Done</strong></li>
                         </ol>
                     </div>
@@ -960,6 +1047,19 @@
                 </div>
 
                 <div class="card doc-card mt-3">
+                    <div class="card-header"><i class="fas fa-calendar-check me-2"></i>Automatic Backup <span class="badge badge-premium ms-2">PREMIUM</span> <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>The app can save a backup on a schedule to a folder you choose: <strong>daily</strong>, <strong>weekly</strong> or <strong>monthly</strong>.</p>
+                        <ul>
+                            <li>Pick the folder &mdash; the app asks for access to it once</li>
+                            <li><strong>Copies to keep</strong> &mdash; how many recent copies to keep; older ones are deleted automatically</li>
+                            <li>The card shows the last run time and its result (completed successfully / failed)</li>
+                            <li>If the Premium subscription ends, automatic backups pause &mdash; a warning appears in the settings</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card doc-card mt-3">
                     <div class="card-header"><i class="fas fa-list me-2"></i>What Gets Saved</div>
                     <div class="card-body">
                         <div class="row">
@@ -1022,7 +1122,7 @@
                             <li>After restoration the app will restart. Client IDs will change to avoid connection conflicts</li>
                         </ol>
                         <div class="highlight small">
-                            <i class="fas fa-info-circle text-info me-1"></i> Restoring replaces all current app data. We recommend creating a fresh backup before restoring.
+                            <i class="fas fa-info-circle text-info me-1"></i> Restoring replaces all current app data. We recommend creating a fresh backup before restoring. A backup created by a newer version of the app cannot be restored &mdash; the app tells you so and changes nothing.
                         </div>
                     </div>
                 </div>
@@ -1137,6 +1237,49 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-gauge-high me-2"></i>Performance <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>Settings &rarr; Interface &rarr; <strong>Performance</strong> &mdash; for weak devices:</p>
+                        <ul>
+                            <li><strong>Scrolling long names</strong> &mdash; a marquee that shows a long name in full. Turn it off and the name stays still, cut at the card edge; the device uses fewer resources</li>
+                            <li><strong>Dashboard update rate</strong> &mdash; default or 1 / 5 / 10 seconds</li>
+                            <li><strong>No animations</strong> &mdash; turns off looping animations: the connection-loss frame stops rotating and becomes static, a blinking alarm color shows a steady color. The screen redraws less often and less battery is spent</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-display me-2"></i>Screen Burn-in Protection (OLED Shift) <span class="badge badge-premium ms-2">PREMIUM</span> <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>About once a minute the screen content shifts by one pixel, walks through a small cycle and returns back &mdash; the shift is invisible in use, and a static picture leaves no burn-in mark on the screen.</p>
+                        <div class="highlight small">
+                            <i class="fas fa-info-circle text-info me-1"></i> Example: the dashboard runs around the clock on a wall-mounted tablet &mdash; the picture moves slightly from time to time, and the interface leaves no burn-in outline. Works while Premium is active: a saved setting without a subscription stops shifting.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-palette me-2"></i>Card Text Color <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>The <strong>"Widget text color"</strong> setting sets your own color for values, names and captions on widget cards. By default the text follows the theme.</p>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-chart-simple me-2"></i>Fullscreen Dashboard Mode <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>On wide screens the navigation panel can be hidden: the widget grid uses the whole window width. The panel comes back as a temporary overlay through a button on the screen edge, and hides again after a tap outside, on Back or on navigation. On narrow screens nothing changes.</p>
+                    </div>
+                </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-database me-2"></i>Data Retention Period</div>
+                    <div class="card-body">
+                        <p>In the data and storage settings you choose how long the value history is kept: ready-made periods or a <strong>custom term from 1 to 730 days</strong> (plus "Forever"). Data older than the selected period is deleted automatically.</p>
+                    </div>
+                </div>
             </section>
 
             <!-- 14. Homes -->
@@ -1207,6 +1350,13 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-magnifying-glass me-2"></i>Search in Discovered Devices <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-body">
+                        <p>The list of discovered devices (device discovery on the broker) can be filtered with a search &mdash; by name, tag and every field of a discovered device. If nothing is found, a hint suggests checking the query or clearing the search.</p>
+                    </div>
+                </div>
             </section>
 
             <!-- 16. History Export -->
@@ -1225,7 +1375,7 @@
                                     <li><strong>Widget parameters</strong> &mdash; pick one or more parameters</li>
                                 </ul>
                             </li>
-                            <li>Set the <strong>period</strong> &mdash; from 5 minutes to 30 days, or all time</li>
+                            <li>Set the <strong>period</strong> &mdash; from 5 minutes to 30 days, all time, or a <strong>custom date range</strong></li>
                             <li>Pick the <strong>format</strong>: CSV (comma-separated) or JSON</li>
                             <li>Tap <strong>Export</strong></li>
                         </ol>
@@ -1258,6 +1408,11 @@
                     <div class="card-header"><i class="fas fa-palette me-2"></i>Chart Appearance</div>
                     <div class="card-body">
                         <p>In the numeric or regulator parameter editor, the chart settings pick the type (line, candles, area), colors and line width; they can be saved as the defaults or applied to all charts. A candle shows the first, last, lowest and highest value over 1/60 of the period.</p>
+                        <ul>
+                            <li><strong>Notification threshold lines</strong> <span class="badge bg-success ms-1">NEW</span> &mdash; horizontal lines at the thresholds of conditions in enabled scripts with a push notification (up to three nearest): you can see at a glance how close the value is to firing. A toggle in the chart view settings</li>
+                            <li><strong>Average over the interval</strong> <span class="badge bg-success ms-1">NEW</span> &mdash; a dashed line of the average value over the selected interval, with the number next to the interval selector</li>
+                            <li><strong>Remembered interval</strong> <span class="badge bg-success ms-1">NEW</span> &mdash; the selected interval is saved for the widget and opens again on your next visit</li>
+                        </ul>
                     </div>
                 </div>
             </section>
