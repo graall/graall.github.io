@@ -1,0 +1,20 @@
+# graall
+
+> Portfolio of graall: MQTT Dashboard Client and other developments.
+
+## MQTT Dashboard Client
+
+Android app for controlling MQTT IoT devices: dashboard widgets over MQTT topics, charts, scripts and scenes.
+
+AI assistants composing a configuration for the app must follow the YAML format specification below. The app's parser is strict: an unknown key, a missing required key or an unknown value aborts the import.
+
+- [YAML configuration format specification](https://graall.github.io/projects/mqtt_dashbard_client/yaml-config-spec.md): complete format reference (version 2) written for AI assistants; read it in full before composing a configuration file.
+- [YAML configuration template](https://graall.github.io/projects/mqtt_dashbard_client/yaml-import-template.yaml): commented example of a valid configuration file.
+- [Documentation (EN)](https://graall.github.io/projects/mqtt_dashbard_client/docs.html): setup of widgets, brokers, scripts and all app features.
+- [Documentation (RU)](https://graall.github.io/projects/mqtt_dashbard_client/docs-ru.html): то же на русском.
+- [FAQ (EN)](https://graall.github.io/projects/mqtt_dashbard_client/faq.html): frequently asked questions.
+- [FAQ (RU)](https://graall.github.io/projects/mqtt_dashbard_client/faq-ru.html): часто задаваемые вопросы.
+- [Release notes (EN)](https://graall.github.io/projects/mqtt_dashbard_client/release-notes.html): changes per version.
+- [Release notes (RU)](https://graall.github.io/projects/mqtt_dashbard_client/release-notes-ru.html): изменения по версиям.
+- [App page (EN)](https://graall.github.io/projects/mqtt_dashbard_client/index.html): overview and store links.
+- [App page (RU)](https://graall.github.io/projects/mqtt_dashbard_client/index-ru.html): обзор и ссылки на магазины.

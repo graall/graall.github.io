@@ -22,8 +22,9 @@ set of values with one tap.
 ## What the file does not contain
 
 The file describes data and automation only. Appearance settings (colors of the interface,
-chart view options) and the on-screen positions of widgets are not part of the format; the user
-configures them in the app after the import.
+chart view options) and the positions of widgets in group layouts are not part of the format;
+the user configures them in the app after the import. The only positional data the file accepts
+is the optional `all_layout` slot of a widget.
 
 ## Top level
 
@@ -104,7 +105,31 @@ Widget:
 |---|---|---|---|---|
 | `name` | string | **yes** | — | Unique within its group, not blank, no `/`. |
 | `size` | [int, int] | no | auto | `[columns, rows]` on the dashboard grid, each 1..4. |
+| `all_layout` | object | no | — | Slot in the "All" layout of the home screen (see below). Absent — no slot. |
 | `parameters` | list | **yes** | — | At least one parameter is required. |
+
+### The `all_layout` object
+
+A widget of the "All" chip keeps its own slot, separate from its group layout: moving the widget
+to another group keeps it. A config without `all_layout` is imported as before, with the "All"
+layout built from the groups.
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `position` | int | last | Order of the widget in the layout. |
+| `desired_row` | int | `-1` | Fixed row in portrait; `-1` — place by order. |
+| `desired_column` | int | `-1` | Fixed column in portrait; `-1` — place by order. |
+| `desired_row_landscape` | int | `-1` | Fixed row in landscape; `-1` — place by order. |
+| `desired_column_landscape` | int | `-1` | Fixed column in landscape; `-1` — place by order. |
+
+```yaml
+all_layout:
+  position: 2
+  desired_row: 1
+  desired_column: 0
+  desired_row_landscape: 0
+  desired_column_landscape: 2
+```
 
 ## Parameters
 
@@ -402,7 +427,7 @@ An action is exactly one of `send`, `notify`, `blink`:
 
 | Action | Keys | Meaning |
 |---|---|---|
-| `send` | `parameter`, then `value` **or** `toggle: true` (exactly one; `value` must not be blank) | Sends the value (or toggles between `on_value` and `off_value`) to the parameter's `command_topic`. The parameter must have a `command_topic`. |
+| `send` | `parameter`, then `value` **or** `toggle: true` (exactly one; `value` must not be blank); optional `send_when_connected` (`true` or `false`, default `true`) | Sends the value (or toggles between `on_value` and `off_value`) to the parameter's `command_topic`. The parameter must have a `command_topic`. `send_when_connected: false` skips the message if the broker is not connected when the script fires; `true` (default) sends it after the connection is restored. |
 | `notify` | `text` (not blank) | Shows a notification with the text. |
 | `blink` | `parameter` | Highlights the parameter's widget. No `command_topic` needed. |
 

@@ -1,0 +1,223 @@
+# YAML configuration import template, format version 2 (#470).
+#
+# How to use:
+# - Keep "version: 2" as the first line. Unknown keys are rejected: use only the keys shown
+#   here and described in the format reference.
+# - "name", "type", "broker" and "state_topic" are required for every parameter. Everything
+#   else is optional and gets the app default when omitted.
+# - A parameter sends commands only when "command_topic" is set.
+# - A broker is created after the import. A password is not part of the file: the app asks for
+#   it when the broker has a "login". A broker whose name matches one already configured in the
+#   app is not created: the existing one is used unchanged.
+# - A broker listed under "brokers" is optional: "broker" may name a broker already configured
+#   in the app.
+# - Scripts and scenes reference parameters by path "Group/Widget/Parameter". A path that is not
+#   defined in the file is an error.
+#
+# ---
+version: 2
+
+brokers:
+  - name: Home
+    host: 192.168.1.10
+    # port is optional: 1883 for tcp, 8883 for ssl, 8080 for ws, 8081 for wss
+    port: 1883
+    # protocol: tcp | ssl | ws | wss (default tcp)
+    protocol: tcp
+    # mqtt: "3.1.1" (default) | "5.0"
+    mqtt: "3.1.1"
+    # login is optional; the app asks for the password after the import
+    # login: user
+
+groups:
+  # --- Sensor: a numeric parameter reads state_topic and shows the value ---
+  - name: Kitchen
+    widgets:
+      - name: Climate
+        # size is optional: [columns, rows], each 1..4. Without it the size is automatic.
+        size: [2, 1]
+        parameters:
+          - name: Temperature
+            type: numeric
+            broker: Home
+            state_topic: kitchen/temperature
+            # min and max set the display range, decimals the digits after the decimal point
+            min: -50
+            max: 50
+            decimals: 1
+            # scale and offset transform the received value: shown = value * scale + offset
+            scale: 0.1
+            offset: 0
+
+          - name: Humidity
+            type: numeric
+            broker: Home
+            state_topic: kitchen/climate
+            # json_path takes the value from a JSON payload
+            json_path: $.humidity
+            # time_json_path and time_regex take the time of the value from the payload
+            time_json_path: $.time
+            value_postfix: "%"
+
+          # --- A chart keeps the history of a value ---
+          - name: Pressure
+            type: chart
+            broker: Home
+            state_topic: kitchen/pressure
+
+      # --- A switch reads the state and sends commands to command_topic ---
+      - name: Ceiling light
+        parameters:
+          - name: Power
+            type: switch
+            broker: Home
+            state_topic: kitchen/light/state
+            command_topic: kitchen/light/set
+            # on_value / off_value: what the device sends for both states.
+            # off_value is optional: without it the off state is not parsed separately.
+            on_value: "ON"
+            off_value: "OFF"
+            # on_icon / off_icon: icon names in kebab-case
+            on_icon: lighting-bulb-on
+            off_icon: lighting-bulb-off
+            # on_color / off_color: "#RRGGBB" or "#AARRGGBB"
+            on_color: "#FFC107"
+            # qos: 0 | 1 | 2 (default 0)
+            qos: 1
+            retained: true
+            # command_prefix / command_postfix / command_template build the payload
+            command_template: '{"power": "%s"}'
+
+          # --- A boolean shows two states but doesn't send anything ---
+          - name: Window open
+            type: boolean
+            broker: Home
+            state_topic: kitchen/window
+            on_value: "OPEN"
+            off_value: "CLOSED"
+
+          # --- A button sends a fixed value on tap ---
+          - name: Night mode
+            type: button
+            broker: Home
+            state_topic: kitchen/night/state
+            command_topic: kitchen/night/set
+            on_value: "1"
+            # command_timeout_ms: how long the button stays pressed
+            command_timeout_ms: 3000
+            # confirm_before_send (default true), ask_before_send (default false)
+            confirm_before_send: false
+
+      # --- A regulator is a slider between min and max that sends the chosen value ---
+      - name: Heater
+        parameters:
+          - name: Level
+            type: regulator
+            broker: Home
+            state_topic: kitchen/heater/value
+            command_topic: kitchen/heater/set
+            min: 0
+            max: 100
+            decimals: 0
+            # command_value_type: auto | string | number | boolean
+            command_value_type: number
+
+      # --- A dropdown offers fixed options and sends the chosen one ---
+      - name: Mode
+        parameters:
+          - name: State
+            type: dropdown
+            broker: Home
+            state_topic: kitchen/mode/state
+            command_topic: kitchen/mode/set
+            options:
+              - {label: Auto, value: "0"}
+              - {label: Cool, value: "1"}
+              - {label: Heat, value: "2"}
+
+      # --- A color takes the state in the given format ---
+      - name: LED strip
+        parameters:
+          - name: Color
+            type: color
+            broker: Home
+            state_topic: kitchen/led/state
+            command_topic: kitchen/led/set
+            # color_format: hex | rgb | hsv | xy (default hex)
+            color_format: rgb
+            command_color_format: rgb
+            # color_from_state: take the on color from the received payload
+            color_from_state: true
+
+  - name: Garage
+    widgets:
+      - name: Door
+        parameters:
+          - name: Position
+            type: numeric
+            broker: Home
+            state_topic: garage/door/position
+            regex: '"position":\s*(\d+)'
+            time_regex: '\d{2}:\d{2}:\d{2}'
+            # secondary_regex_group names the capture group of regex (default "value")
+          - name: Camera
+            type: url_image
+            broker: Home
+            state_topic: garage/camera/snapshot
+            # kept_frames: how many frames are kept (3..500)
+            kept_frames: 20
+
+      - name: Weather
+        parameters:
+          - name: Log
+            type: text
+            broker: Home
+            state_topic: garage/weather/log
+            # history: received | sent | all (default received)
+            history: all
+            # history_size: 5, 10, 20 or 50
+            history_size: 20
+
+script_groups:
+  - name: Climate
+
+scripts:
+  - name: Cold kitchen
+    icon: climate-snowflake
+    group: Climate
+    # when: all | any | none | not_all (default all)
+    when: all
+    conditions:
+      # A condition on a parameter: exactly one of equals, not_equals, less, more, contains.
+      # for: how long it must hold (30s, 5m, 1h). until: reset threshold, with less or more only.
+      - parameter: Kitchen/Climate/Temperature
+        less: 18
+        for: 5m
+        until: "20"
+      # A nested group has its own "when"
+      - when: any
+        conditions:
+          - time: "07:00"
+            # days: mon, tue, wed, thu, fri, sat, sun. Without it: every day.
+            days: [mon, tue, wed, thu, fri]
+          - app_start: true
+    then:
+      # Actions: send, notify, blink. A script without "then" is invalid.
+      - send: {parameter: Kitchen/Heater/Level, value: "80"}
+      - notify: {text: "Kitchen is cold, heating is on"}
+
+  - name: Lights off at night
+    conditions:
+      - time: "23:30"
+    then:
+      - send: {parameter: Kitchen/Ceiling light/Power, value: "OFF"}
+      - blink: {parameter: Kitchen/Ceiling light/Window open}
+
+scenes:
+  - name: Movie
+    icon: scene-movie
+    group: Climate
+    on:
+      - {parameter: Kitchen/Ceiling light/Power, value: "OFF"}
+    off:
+      - {parameter: Kitchen/Ceiling light/Power, value: "ON"}
