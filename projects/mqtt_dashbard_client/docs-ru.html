@@ -15,9 +15,15 @@
             window.location.replace(path.replace(/docs-ru\.html$/, 'docs.html') + search + window.location.hash);
         })();
     </script>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
     <meta name="description" content="Документация MQTT Dashboard Client — настройка виджетов, брокеров, скриптов и всех возможностей приложения" />
     <meta name="author" content="graall" />
     <title>Документация | MQTT Dashboard Client</title>
+    <link rel="canonical" href="https://graall.github.io/projects/mqtt_dashbard_client/docs-ru.html" />
     <link rel="icon" type="image/x-icon" href="assets/favicon_mqtt_dashboard_client.ico" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -237,6 +243,9 @@
         [data-theme="dark"] .badge-free { background-color: #2d7a3a !important; color: #fff !important; }
         [data-theme="dark"] .bg-warning { background-color: #b8960f !important; }
         [data-theme="dark"] .bg-light { background-color: var(--card-bg) !important; }
+
+        /* App mode (?app=1): the page is opened inside the app — no site navigation, no feedback block */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .feedback-footer { display: none !important; }
     </style>
 </head>
 
@@ -1510,18 +1519,6 @@
             btn.style.display = 'none';
         }
     })();
-
-    // App mode
-    if (window.location.search.includes('app=1')) {
-        var s = document.getElementById('sidebar-wrapper');
-        if (s) s.style.display = 'none';
-        var n = document.querySelector('.navbar');
-        if (n) n.style.display = 'none';
-        var f = document.querySelector('.feedback-footer');
-        if (f) f.style.display = 'none';
-        var w = document.getElementById('page-content-wrapper');
-        if (w) w.style.marginLeft = '0';
-    }
 </script>
 </body>
 </html>
