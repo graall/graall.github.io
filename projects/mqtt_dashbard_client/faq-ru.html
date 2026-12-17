@@ -4,9 +4,10 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Часто задаваемые вопросы по MQTT Dashboard Client — оплата подписки через RuStore" />
+    <meta name="description" content="Часто задаваемые вопросы по MQTT Dashboard Client — оплата подписки через RuStore, код активации Premium и возможности приложения" />
     <meta name="author" content="graall" />
     <title>Часто задаваемые вопросы | MQTT Dashboard Client</title>
+    <link rel="canonical" href="https://graall.github.io/projects/mqtt_dashbard_client/faq-ru.html" />
     <link rel="icon" type="image/x-icon" href="assets/favicon_mqtt_dashboard_client.ico" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -303,6 +304,28 @@
             color: var(--text-muted);
         }
 
+        .code-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 26rem; margin: 0.75rem 0 0.25rem; }
+        .code-offer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.125rem;
+            min-width: 0;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            background: var(--primary);
+            color: var(--on-primary);
+            transition: background 0.15s;
+        }
+        .code-offer:hover { background: var(--primary-hover); color: var(--on-primary); }
+        .code-offer-term { font-size: 0.85rem; opacity: 0.85; }
+        .code-offer-price { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+        .code-offer-buy { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 2px; }
+
+        /* App mode (?app=1): the page is opened inside the app — no site navigation, no link to the store */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
+
         @media (max-width: 768px) {
             #sidebar-wrapper {
                 position: fixed;
@@ -331,6 +354,11 @@
         a:hover { color: var(--primary-hover); }
         ::selection { background: rgba(63, 95, 144, 0.2); }
     </style>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
 </head>
 
 <body>
@@ -396,12 +424,12 @@
         <div class="container-content">
             <div class="page-header">
                 <h1><i class="fas fa-question-circle me-2" style="color:var(--primary);"></i>Часто задаваемые вопросы</h1>
-                <p>Ответы на популярные вопросы по подписке, кодам Premium и возможностям приложения</p>
+                <p>Ответы на популярные вопросы по подписке, кодам активации и возможностям приложения</p>
             </div>
 
             <div class="alert-note">
                 <i class="fas fa-info-circle me-2"></i>
-                <strong>Примечание:</strong> Вопросы про оплату подписки касаются версии из RuStore — там покупка идёт через магазин. В версии из Google Play оплата идёт через Google Play, а Premium можно также включить кодом: об этом раздел «Код Premium».
+                <strong>Примечание:</strong> Вопросы про оплату подписки касаются версии из RuStore — там покупка идёт через магазин. В версии из Google Play подписку можно оформить через RuStore, а если это недоступно — Premium включается кодом активации или бесплатно, за просмотр рекламы в приложении. Об этом раздел «Код активации».
             </div>
 
             <h2 class="section-title">Оплата подписки через RuStore</h2>
@@ -514,17 +542,39 @@
                 </div>
             </div>
 
-            <h2 class="section-title">Код Premium</h2>
+            <h2 class="section-title">Код активации</h2>
 
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     <i class="fas fa-chevron-right faq-icon"></i>
-                    У меня есть код Premium. Куда его ввести?
+                    У меня есть код активации. Куда его ввести?
                 </div>
                 <div class="faq-answer" style="display: none;">
-                    <p>Код вводится на экране <strong>Premium</strong>: под списком возможностей есть кнопка <strong>Ввести код</strong>. Туда же ведёт пункт Premium в настройках приложения.</p>
+                    <p>Код вводится на экране <strong>Premium</strong>: под списком возможностей есть кнопка <strong>Ввести код активации</strong>. Туда же ведёт пункт Premium в настройках приложения.</p>
                     <p>В коде 12 символов, он выглядит так: <strong>XXXX-XXXX-XXXX</strong>. Дефисы можно не набирать — поле расставит их само. Регистр букв не важен.</p>
-                    <p>Коды Premium работают в версии приложения из Google Play. В версии из RuStore поля для кода нет: там Premium включается подпиской.</p>
+                    <p>Коды активации работают в версии приложения из Google Play. В версии из RuStore поля для кода нет: там Premium включается подпиской.</p>
+                </div>
+            </div>
+
+            <div class="faq-item buy-code">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <i class="fas fa-chevron-right faq-icon" style="transform: rotate(90deg);"></i>
+                    Где купить код активации?
+                </div>
+                <div class="faq-answer" style="display: block;">
+                    <p>Коды продаются на Getly — в магазине цифровых товаров. Выберите срок и оплатите: код выдаётся сразу после оплаты. Затем введите его в приложении, как описано выше.</p>
+                    <div class="code-offers">
+                        <a class="code-offer" href="https://www.getly.store/product/REPLACE-ME-1-MONTH" target="_blank" rel="noopener">
+                            <span class="code-offer-term">1 месяц</span>
+                            <span class="code-offer-price">4,70 $</span>
+                            <span class="code-offer-buy">Купить на Getly</span>
+                        </a>
+                        <a class="code-offer" href="https://www.getly.store/product/REPLACE-ME-1-YEAR" target="_blank" rel="noopener">
+                            <span class="code-offer-term">1 год</span>
+                            <span class="code-offer-price">37,40 $</span>
+                            <span class="code-offer-buy">Купить на Getly</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -536,8 +586,8 @@
                 <div class="faq-answer" style="display: none;">
                     <ul>
                         <li><strong>Код не найден</strong> — в коде опечатка или он введён не полностью.</li>
-                        <li><strong>Код уже активен на трёх устройствах</strong> — один код работает не больше чем на трёх устройствах. Если устройство сменилось, напишите в поддержку, чтобы освободить старое.</li>
-                        <li><strong>Срок кода истёк</strong> — код больше не активируется.</li>
+                        <li><strong>Код уже активирован на трёх устройствах</strong> — один код работает не больше чем на трёх устройствах. Если устройство сменилось, напишите в поддержку, чтобы освободить старое.</li>
+                        <li><strong>Срок действия кода истёк</strong> — код больше не активируется.</li>
                         <li><strong>Код больше не действует</strong> — код отозван.</li>
                         <li><strong>Слишком много попыток</strong> — подождите минуту и повторите.</li>
                         <li><strong>Не удалось связаться с сервером</strong> — проверьте интернет и попробуйте ещё раз.</li>
@@ -548,7 +598,7 @@
             <div class="faq-item">
                 <div class="faq-question" onclick="toggleFaq(this)">
                     <i class="fas fa-chevron-right faq-icon"></i>
-                    Чем код Premium отличается от подписки?
+                    Чем код активации отличается от подписки?
                 </div>
                 <div class="faq-answer" style="display: none;">
                     <p>Код включает Premium на срок, который указывается при активации. Автопродления у него нет, отменять нечего — на экране Premium показано «Premium по коду до …».</p>
@@ -619,6 +669,14 @@
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // App mode: the documentation hides its navigation under the same flag, the query goes before the hash
+    if (document.documentElement.classList.contains('in-app')) {
+        document.querySelectorAll('.faq-answer a[href*=".html#"]').forEach(function(a) {
+            var parts = a.getAttribute('href').split('#');
+            a.setAttribute('href', parts[0] + '?app=1#' + parts.slice(1).join('#'));
+        });
+    }
 
     (function() {
         var btn = document.getElementById('localeToggle');
