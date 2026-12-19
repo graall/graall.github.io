@@ -304,8 +304,925 @@
                 <!-- Header -->
                 <div class="row mb-4">
                     <div class="col-12">
-                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Release Notes — Version 1.24.2</h1>
+                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Release Notes — Version 1.25.0</h1>
                         <p class="lead">What's new in MQTT Dashboard Client</p>
+                    </div>
+                </div>
+
+                <!-- === NEW FEATURES 1.25.0 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-star text-warning me-2"></i>New Features
+                </h2>
+
+                <!-- MQTT 5.0 -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">MQTT 5.0 protocol</h3>
+                        </div>
+                        <p class="mb-3">A broker can be connected over MQTT 5.0 — or over the usual 3.1.1.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“MQTT version” in the broker's additional parameters: 3.1.1 or 5.0</li>
+                                    <li>The version can be changed for a running broker: the app reconnects by itself</li>
+                                    <li>If the broker rejects 5.0, the dialog shows which field to fix</li>
+                                    <li>The version goes into the config export and is not rolled back by merging an older file</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">MQTT 5.0 is included in Premium. Without a subscription brokers work over 3.1.1 as before; existing connections do not change.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automatic backup -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">Automatic backup</h3>
+                        </div>
+                        <p class="mb-3">A backup copy is created by itself: daily, weekly or monthly.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Automatic backup” switch on the backup screen: period, number of copies to keep and the folder</li>
+                                    <li>Copies are made in the background when battery and storage are fine; extra old automatic copies are deleted</li>
+                                    <li>The date and result of the last copy are visible; if the folder becomes unavailable, a notification leads to the screen</li>
+                                    <li>A live summary such as “Weekly · 5 copies” in the “Import and export” section</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The feature is included in Premium: without a subscription the switch opens the Premium offer. When the subscription ends, no new copies are made, while the existing ones and the settings stay. Manual copies in the same folder are never deleted.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YAML import -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">YAML file import and an instruction for an AI assistant</h3>
+                        </div>
+                        <p class="mb-3">Groups, widgets, scripts and scenes can be described as text — by hand or with any AI assistant.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Import from YAML file” in the “Import and export” section: pick a file or paste the text right in the app</li>
+                                    <li>“Instruction for an AI assistant” copies the format description to the clipboard — hand it to the assistant together with a description of your devices</li>
+                                    <li>Before the import you see what will change; the file is applied as a new home or merged with the current settings</li>
+                                    <li>File errors are explained clearly: the line number, what is wrong and which values are allowed</li>
+                                    <li>Parameters refer to a broker by name; logins and passwords are never stored in the file</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Applying the import is included in Premium, like settings sharing over MQTT; reading the file and reviewing the changes works without a subscription. If the app has no broker with that name, its parameters are skipped with a warning.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheduled scripts -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">Running a script on a schedule</h3>
+                        </div>
+                        <p class="mb-3">A script fires at a set time on set days — for example, every day at 8:00.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The new “On schedule” condition: time and days of the week, in the device's local time</li>
+                                    <li>The script runs even with the app closed; the schedule survives a phone reboot and an app update</li>
+                                    <li>The schedule combines with the other conditions of the script</li>
+                                    <li>The condition can be changed or removed like any other</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The “On schedule” condition is included in Premium, like the “On app start” condition. On Android 14 and newer you can allow exact alarms for exact timing; without it the script runs with a small delay.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XY color format -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">XY color format for the Color widget</h3>
+                        </div>
+                        <p class="mb-3">A Zigbee or Hue bulb with chromaticity coordinates — without converting by hand.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The new XY format — a pair of coordinates, including the <code>{"x":…,"y":…}</code> object from Zigbee2MQTT</li>
+                                    <li>The format is chosen separately for receiving and for sending: a device may report one and accept another</li>
+                                    <li>Existing bulbs keep their current format for both directions</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The XY format requires Premium. HEX, RGB and HSV work as before.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen burn-in protection -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge premium-badge me-2">PREMIUM</span>
+                            <h3 class="h4 mb-0">Screen burn-in protection</h3>
+                        </div>
+                        <p class="mb-3">For a tablet that shows the dashboard around the clock: the picture imperceptibly shifts by a pixel.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Screen burn-in protection” switch in Settings → Interface → Performance</li>
+                                    <li>Once a minute the content shifts by 1 pixel through four positions</li>
+                                    <li>Only the tab content shifts; buttons, menus and system panels stay in place</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The shift works while Premium is active. When the subscription ends it stops, and the saved setting takes effect again after renewal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activation code -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Premium activation code</h3>
+                        </div>
+                        <p class="mb-3">Premium can be enabled with a code — without watching ads and without a subscription in the app.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Enter a code” row on the Premium screens: the code is entered once and works until its expiry date</li>
+                                    <li>After entering, the “Premium Active” screen opens with the end date</li>
+                                    <li>The code is tied to the device: it does not work on another phone</li>
+                                    <li>With an active code no ads are shown in the app</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Available in the Google Play version. The code takes precedence over ad-based Premium; when it expires, ad-based Premium resumes by itself.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script groups -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Groups for scripts and scenes</h3>
+                        </div>
+                        <p class="mb-3">When there are many scripts, they are arranged into groups — like widgets on the home screen.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“All” and group chips above the list; the choice filters it</li>
+                                    <li>The group menu: enable or disable every script of the group, rename, delete</li>
+                                    <li>The group is chosen in the script and scene editors</li>
+                                    <li>A long tap on a group chip opens the same menu; a long tap on “All” enables or disables every script of the current home</li>
+                                    <li>Groups travel with the configuration on export and import</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Scenes now live in script groups instead of widget groups; existing scenes stay in the same groups. A script can have no group — it is visible under “All”.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script editor -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Script editor: test run, duplication, new conditions</h3>
+                        </div>
+                        <p class="mb-3">A script is easy to test before saving and quicker to set up.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Test” button in the header runs the script's actions right in the editor: you see the notification and hear the sound</li>
+                                    <li>“Save” is pinned at the bottom; a double tap no longer creates two scripts</li>
+                                    <li>The new “Contains” condition for text values: fires when a word or phrase appears in the message, case-insensitive</li>
+                                    <li>For a button or a switch the condition is simpler: pick the state, with no operators and no input field</li>
+                                    <li>A condition or an action is removed through the long-press menu, with a confirmation</li>
+                                    <li>Long tap on a script or scene in the list: edit, run, clone, enable, disable, delete</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">“Test” saves nothing and sends no commands without a broker connection. A script with several value comparisons is included in Premium, as before.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Script notifications -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Script notifications with data from the message</h3>
+                        </div>
+                        <p class="mb-3">The notification text is built from message fields and can repeat on every new match.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Fields such as <code>{battery_level}</code> are inserted into the notification text: chips with the fields of every widget parameter sit under the field</li>
+                                    <li>A parameter can be named explicitly — <code>{alias.key}</code>: the value comes from that parameter's last message, even after an app restart</li>
+                                    <li>The “Notify on every new condition match” switch on the Push action</li>
+                                    <li>The “Send When Connection Returns” checkbox on the Send action: the command waits for the broker or is skipped</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Repeated notifications are off and offline commands wait for the connection by default — existing scripts behave as before. If the message has no such field, its name stays in the text.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart widget -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Chart widget</h3>
+                        </div>
+                        <p class="mb-3">A mini-chart of the last 24 hours — right on the card and on the home screen widget.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The new “Chart” parameter type in the widget editor: a line of the last 24 hours</li>
+                                    <li>On a card of 2×2 cells or more the line shows the current value above and the minimum, maximum and period below</li>
+                                    <li>The same line on the home screen widget</li>
+                                    <li>The full chart with axes stays on the parameter screen</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Existing widgets:</h5>
+                                <p class="mb-0">The new type changes nothing for existing parameters. Until there is data, the line is simply not drawn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend on the card -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Trend on the card</h3>
+                        </div>
+                        <p class="mb-3">A rising or falling arrow and the average for a period — next to the time on a sensor card.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Trend on the card” in the parameter's chart settings: off, arrow, average or both, plus the period</li>
+                                    <li>The arrow shows the direction of change from the latest values</li>
+                                    <li>The average is calculated for the chosen period and updates with new data</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Parameter editor → “Chart settings”, or “Screen settings” on the widget screen. Off by default.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multiplier and offset -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Value multiplier and offset</h3>
+                        </div>
+                        <p class="mb-3">Shown = received × multiplier + offset: a correction for an inaccurate sensor or a conversion into clear units.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Multiplier” and “Offset” fields on numeric and regulator parameters</li>
+                                    <li>The converted value is visible everywhere: cards, details, charts, notifications, the home screen widget</li>
+                                    <li>Script conditions compare the same value the user sees</li>
+                                    <li>A regulator command goes to the device in its own units</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Raw values are stored: the history is not rewritten, and the setting can be changed later.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Value formula -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Value formula</h3>
+                        </div>
+                        <p class="mb-3">Bit masks and division by a constant — for error codes and counters packed into one message.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Value formula” field next to the JSON path: <code>x &amp; 8</code> or <code>x / 1000</code></li>
+                                    <li>A string of zeros and ones is read as a bit mask: each bit is available through its own mask</li>
+                                    <li>A formula error never becomes a value: the check block shows what is wrong</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Without a formula the value is parsed as before. The formula is saved in the config export.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text parameter states -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">States for text parameters</h3>
+                        </div>
+                        <p class="mb-3">An icon and a label for any field value, not only on/off.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>A text parameter gets a list of states: value, label, icon and color</li>
+                                    <li>Example: <code>"valve_state": "closed"</code> shows its own icon on the card, in details and on the home screen widget</li>
+                                    <li>State values are suggested in script conditions and when sending</li>
+                                    <li>The icon of a binary parameter on the details screen now follows the current state</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Existing widgets:</h5>
+                                <p class="mb-0">Without added states a text parameter works as before.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sent values -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Sent values for buttons and switches</h3>
+                        </div>
+                        <p class="mb-3">Send one thing and recognize another: the command <code>true</code>, the device state <code>on</code>.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“States” has three sections: “State recognition”, “Display names” and “Sent values”</li>
+                                    <li>Scenes and scripts suggest the sent values when you pick a value to send</li>
+                                    <li>If no sent value is set, the recognition value is used</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Existing widgets:</h5>
+                                <p class="mb-0">Sent values of existing parameters are pre-filled with the current ones — nothing changes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Command confirmation -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Command delivery confirmation</h3>
+                        </div>
+                        <p class="mb-3">After sending you see that the device really accepted the command.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>When a text command is sent from the parameter screen, the app waits for the device's reply</li>
+                                    <li>When the reply matches the sent value, a green check mark appears in the header for a few seconds</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Works on both parameter screens: the one of a multi-parameter widget and the single-parameter one.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button without a subscription topic -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Button without a subscription topic</h3>
+                        </div>
+                        <p class="mb-3">A parameter that only sends commands no longer requires an incoming topic.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>For a button, switch, dropdown, regulator and color the “Subscription topic” is optional</li>
+                                    <li>It is enough to fill in a separate publish topic in the “Sending” section</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">If the incoming topic is filled in, the command still goes there until a separate publish topic is enabled.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parameter editor -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Parameter editor: section cards and a JSON tree</h3>
+                        </div>
+                        <p class="mb-3">The form is shorter, and the path to a JSON value is picked from a tree.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The sections are collapsed and drawn as separate cards; for a new parameter only “Receiving” is open</li>
+                                    <li>Sub-forms show the tree of the last message: tap a node to choose the value path</li>
+                                    <li>The app remembers the message structure of a topic and suggests paths even without a fresh message</li>
+                                    <li>“Done” in a sub-form closes it; the parameter is saved by the button on the main form</li>
+                                    <li>“Last message time” is set up separately: always shown, or only when the data is older than a chosen period</li>
+                                    <li>The preview shows a sample value in the chosen format until real data arrives, and the selected icon</li>
+                                    <li>Chart settings in the editor are saved together with the parameter</li>
+                                    <li>The parameter type dialog is grouped by purpose with shorter descriptions</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">On an error, “Done” scrolls the form to the first invalid field and highlights it. New parameters no longer show their name under the value on the card — it can be enabled in the card settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart settings -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Chart settings closer to the chart</h3>
+                        </div>
+                        <p class="mb-3">The chart view is changed where you look at it, and the selected interval is remembered.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Chart settings” for every parameter with a chart in “Screen settings”</li>
+                                    <li>The “Screen settings” sheet also appeared on the single parameter screen</li>
+                                    <li>The selected chart interval is saved for the widget and restored on the next opening</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Widget or parameter screen menu → “Screen settings”. The “Chart settings” row stays in the parameter editor too.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Average and thresholds -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Average and notification thresholds on the chart</h3>
+                        </div>
+                        <p class="mb-3">The chart shows more than the value line.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The average for the selected interval — a dashed line and a number next to the interval selector</li>
+                                    <li>Horizontal lines for the thresholds of enabled scripts with notifications, labelled with their values</li>
+                                    <li>Thresholds are enabled by the “Notification thresholds” switch in the chart settings — for one parameter or for all</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Threshold lines are off by default; no more than three closest to the visible range are shown.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Merged chart -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Merged chart: marker and line selection</h3>
+                        </div>
+                        <p class="mb-3">Several values on one chart read without guessing.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Tapping the chart shows the time and the values of all visible lines</li>
+                                    <li>Tapping the legend selects a line: it gets its own scale and the others are dimmed; a long tap hides or shows a line</li>
+                                    <li>When lines have different scales, the minimum and maximum of each are shown at the edge in its color</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where it works:</h5>
+                                <p class="mb-0">On the widget screen with merged charts enabled.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device discovery -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Device discovery: list search and device pictures</h3>
+                        </div>
+                        <p class="mb-3">Among hundreds of found devices it is easier to find the right one.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Search by name, model, manufacturer, room, broker, topics and parameters</li>
+                                    <li>The selection survives the search; “Add selected” also counts devices hidden by it</li>
+                                    <li>A device from Zigbee2MQTT shows its picture on the card; without one, the usual icon</li>
+                                    <li>Adding shows an “Adding N of M” progress</li>
+                                    <li>If there are no brokers yet, discovery offers to add one</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The search itself is free, adding found devices requires Premium. Pictures are loaded from the Zigbee2MQTT website; offline the icon is shown.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terminal -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Search and filters in the parameter terminal</h3>
+                        </div>
+                        <p class="mb-3">The message log of one parameter is convenient to browse.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Search by value and topic with the match count and highlighting</li>
+                                    <li>Direction and period filters</li>
+                                    <li>Long-press menu on a message: copy the value or topic, share, open the widget</li>
+                                    <li>History export follows the current filter</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to find it:</h5>
+                                <p class="mb-0">The “Terminal” button in the parameter's check block, or “Terminal” in the screen menu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings sharing -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Settings sharing</h3>
+                        </div>
+                        <p class="mb-3">Sending and receiving a configuration — in one place, with clear results.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The two send and receive rows are replaced by one — “Settings sharing”; the screen starts with receiving and the received configs</li>
+                                    <li>If one of the brokers refuses the configuration, sending to the rest completes and the refusing one is named</li>
+                                    <li>The broker's reason for a refusal is described in plain words</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Settings → “Import and export” → “Settings sharing”.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home screen with chips -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Home screen with group chips</h3>
+                        </div>
+                        <p class="mb-3">Chips are now the default view, and they are convenient to work with.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “+” chip at the end of the row creates a group; a new empty group is visible and selected at once</li>
+                                    <li>The “All” chip is one continuous grid with its own layout; empty groups are not shown under “All” and their chips are dimmed</li>
+                                    <li>“Move to group” — in the widget menu and in the selection panel</li>
+                                    <li>A long tap on a group chip selects it and opens the menu: rename, delete</li>
+                                    <li>In the “List” view the same menu opens by a long tap on the group header</li>
+                                    <li>A collapsed group moves to the end of the list, and when an alarm fires inside it the header blinks</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Nothing changes for those who already chose “List”. The view is switched in Settings → Interface → “Groups on the home screen”.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common menus and deletion with move -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Common list menus and deletion with a move</h3>
+                        </div>
+                        <p class="mb-3">Long-press menus look the same everywhere, and deletion no longer loses data.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>One look of the context menu for scripts, scenes, brokers, groups and group chips</li>
+                                    <li>Brokers and groups open the menu by a long tap on the row</li>
+                                    <li>When deleting a group, its widgets can be moved to another group</li>
+                                    <li>When deleting a home, its groups can be moved to another home</li>
+                                    <li>Deletion dialogs are unified: the object is named, the button is red, several objects are shown as a count</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">Without a move, deletion works as before — together with the content.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wide screens -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Wide screens: two columns</h3>
+                        </div>
+                        <p class="mb-3">A tablet or an unfolded foldable uses the screen width.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Layout on wide screens” in Interface: one or two columns of groups; one by default</li>
+                                    <li>On the widget screen the parameter cards form two columns on a wide window</li>
+                                    <li>On the parameter screen the main content and the history sit side by side</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">On a folded phone everything stays in one column.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Switching homes -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Quick home switching</h3>
+                        </div>
+                        <p class="mb-3">The home changes by tapping the “Home” tab again.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Tapping the already selected “Home” tab again opens the menu of homes with the current one marked</li>
+                                    <li>“New home” is a row at the end of the list of homes</li>
+                                    <li>Non-empty groups stand out in the groups list; homes show their count of groups and widgets</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The menu appears with two or more homes. Additional homes are included in Premium, as before.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Settings: icons and the “Import and export” section</h3>
+                        </div>
+                        <p class="mb-3">A settings item is found by its icon, even in a language you do not read.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>Every settings item has an icon; long descriptions are gone from the screen</li>
+                                    <li>Tapping the row of a switch opens an explanation: what the setting is, what it affects and an example</li>
+                                    <li>The new “Import and export” section with three groups: “Backup”, “Transfer between devices” and “Automations”</li>
+                                    <li>It holds “Restore from backup”, “Settings sharing”, “Import from YAML file” and “Instruction for an AI assistant”</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">The switch in the row works as before; dividers between settings rows are removed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low-power devices -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Mode for low-power devices</h3>
+                        </div>
+                        <p class="mb-3">The dashboard runs lighter on an old tablet.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“No animations” in Settings → Interface → Performance: a static connection-lost frame and a static fill instead of blinking</li>
+                                    <li>“Scrolling long names” can be switched off</li>
+                                    <li>“Dashboard update rate”: default, 1, 5 or 10 seconds</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Good to know:</h5>
+                                <p class="mb-0">By default everything is as before. The connection-lost frame is no longer animated on hidden cards for everyone — less background load.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fullscreen mode and text color -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Fullscreen mode and widget text color</h3>
+                        </div>
+                        <p class="mb-3">A dashboard on a wall-mounted tablet — full width and in the colors you need.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>“Fullscreen mode”: on a wide screen the navigation rail is hidden and widgets take the full width; a small translucent button at the edge brings the rail back</li>
+                                    <li>“Widget text color”: your own color for values, names and captions, or “Follow the theme”</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Settings → Interface → Home screen. The color applies to the dashboard and the home screen widget; fullscreen mode is off by default.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data retention -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">Custom data retention period</h3>
+                        </div>
+                        <p class="mb-3">The history is kept for as many days as you need: 10, 14 or any other number.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The “Keep data” dialog offers ready periods and a “Custom” option: 1 to 730 days</li>
+                                    <li>“Forever”: nothing is deleted</li>
+                                    <li>The previously chosen period is kept</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Settings → Data and storage → Storage usage → “Keep data”.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What's new in the app -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <h3 class="h4 mb-0">“What's new” in the app</h3>
+                        </div>
+                        <p class="mb-3">The major features of an update are collected in one list by topic.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>After an update the list of new features opens, grouped by section</li>
+                                    <li>The “What's new in this version” row in “About” brings the list back at any time</li>
+                                    <li>The “Telegram” row in “About” opens the chat or channel</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to find it:</h5>
+                                <p class="mb-0">Settings → About.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === FIXES &amp; IMPROVEMENTS 1.25.0 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-wrench text-info me-2"></i>Fixes &amp; Improvements
+                </h2>
+
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <p class="mb-3">This version also brings fixes and improvements to stability, connections and the interface.</p>
+                        <ul class="mb-0">
+                            <li>On opening the app, data can no longer freeze while the connection looks alive: subscriptions are restored until the broker accepts them</li>
+                            <li>Background work no longer keeps the CPU awake all night: battery drain with subscriptions, scripts and phone sensors enabled is noticeably lower</li>
+                            <li>The RuStore build starts faster — without ad libraries</li>
+                            <li>Brokers: permanent app sessions no longer pile up on the broker; the session closes when the profile is deleted or the client ID changes; “Done” requires at least one enabled endpoint</li>
+                            <li>Charts: the time axis shows the whole selected range even with little data; threshold lines are shown when the threshold is in range; the marker no longer sticks after changing the interval; a single value is drawn as a point instead of an empty chart</li>
+                            <li>Cards: the last update time is no longer pushed out by a large value; the value does not flash after moving to another group; the sparkline and the trend work on cards; a camera frame is shown in the Image tile on the home screen</li>
+                            <li>Widget editor: the card grows by itself when parameters are added and shown; on an error the form scrolls to the first invalid parameter; the parameter name is validated</li>
+                            <li>Parameter screen: the menu is grouped by meaning, delete and clear history ask for a confirmation; the broker picker shows its name instead of the address; selecting the Regulator type no longer crashes; the form is centered on a tablet</li>
+                            <li>A new parameter no longer shows its name on the card by default — it can be enabled in the card settings</li>
+                            <li>Home screen: a collapsed group no longer jumps to the top when expanded; the “Home” tab label with a long name no longer touches the edges of the bar</li>
+                            <li>Scripts: a new script and scene are created in the selected group; scripts and scenes are duplicated correctly; a scene does not disappear after being disabled; empty groups and lists show a clear placeholder; the condition form opens reliably on foldables</li>
+                            <li>Scripts: “Test” sends no deferred commands without a broker connection; edits of a disabled script are not lost on Back</li>
+                            <li>Device discovery: the “Widgets added: N” message is no longer lost; the counter and the “Add” button count only what is found</li>
+                            <li>Settings: the chosen group sort is no longer reset; the dashboard update rate applies at once, without restarting the app; enabling background work correctly requests permissions on every Android version</li>
+                            <li>Backup: the file picker shows only archives; restore asks for a confirmation and shows a progress; an archive made by a newer app version is declined with a clear message instead of breaking the data; after a restore the app keeps its own client IDs</li>
+                            <li>“Get home settings” leads to the list of received configurations</li>
+                            <li>On a tablet with two panes the back animation no longer leaves its own pane</li>
+                            <li>The time under a parameter value updates every second; “NEW” badges on the chart screen go away after viewing; the “Get directions” button is centered under the map</li>
+                            <li>The back gesture shows the previous screen before it completes; screens no longer show through each other</li>
+                            <li>Dividers between list rows and menu items are removed; the Premium brand name is no longer translated</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- === PREVIOUS VERSION 1.24.3 === -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.3</h2>
+                    </div>
+                </div>
+
+                <!-- === FIXES &amp; IMPROVEMENTS 1.24.3 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-wrench text-info me-2"></i>Fixes &amp; Improvements
+                </h2>
+
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <p class="mb-3">The version also includes stability fixes and improvements.</p>
+                        <ul class="mb-0">
+                            <li>A cloned widget receives data: the parameter copy updates like the original</li>
+                            <li>Parameters beyond the fourth are added in the editor with an active Premium subscription</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- === PREVIOUS VERSION 1.24.2 === -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.2</h2>
                     </div>
                 </div>
 
