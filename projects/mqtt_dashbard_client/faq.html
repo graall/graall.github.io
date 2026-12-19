@@ -304,24 +304,8 @@
             color: var(--text-muted);
         }
 
-        .code-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 26rem; margin: 0.75rem 0 0.25rem; }
-        .code-offer {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.125rem;
-            min-width: 0;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            background: var(--primary);
-            color: var(--on-primary);
-            transition: background 0.15s;
-        }
-        .code-offer:hover { background: var(--primary-hover); color: var(--on-primary); }
-        .code-offer-term { font-size: 0.85rem; opacity: 0.85; }
-        .code-offer-price { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-        .code-offer-buy { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 2px; }
+        .code-offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 26rem; margin: 0.75rem 0 0.25rem; }
+        .code-offers iframe { width: 100%; height: 100px; border: none; border-radius: 8px; }
 
         /* App mode (?app=1): the page is opened inside the app — no site navigation, no link to the store */
         .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
@@ -490,6 +474,20 @@
                 <div class="faq-answer" style="display: none;">
                     <p>Open the <strong>Premium</strong> section of the app and tap <strong>Enter activation code</strong>.</p>
                     <p>The code has 12 characters and looks like <strong>XXXX-XXXX-XXXX</strong>. You can type it without hyphens: the field adds them itself. Letter case does not matter.</p>
+                </div>
+            </div>
+
+            <div class="faq-item buy-code">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <i class="fas fa-chevron-right faq-icon" style="transform: rotate(90deg);"></i>
+                    Where can I buy an activation code?
+                </div>
+                <div class="faq-answer" style="display: block;">
+                    <p>Codes are sold on Getly, a marketplace for digital goods. Choose the term and pay: the code is issued right after the payment. Then enter it in the app as described above.</p>
+                    <div class="code-offers">
+                        <iframe src="https://www.getly.store/embed/product/ffe2e462-7593-4c5a-868f-82ffc84b47e8" title="Buy an activation code for 1 month on Getly" loading="lazy"></iframe>
+                        <iframe src="https://www.getly.store/embed/product/391817f6-71c2-4dd7-b6f7-3f8cb5484818" title="Buy an activation code for 1 year on Getly" loading="lazy"></iframe>
+                    </div>
                 </div>
             </div>
 

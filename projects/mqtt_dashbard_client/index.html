@@ -205,24 +205,9 @@
         .pricing { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
         .price-card { flex: 1; min-width: 200px; background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; text-align: center; border: 1px solid var(--border); }
         .price-card.featured { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
-        .code-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 26rem; margin: 1rem auto 0; }
-        .code-offer {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.125rem;
-            min-width: 0;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            text-decoration: none;
-            background: var(--primary);
-            color: var(--on-primary);
-            transition: background 0.15s;
-        }
-        .code-offer:hover { background: var(--primary-hover); color: var(--on-primary); }
-        .code-offer-term { font-size: 0.85rem; opacity: 0.85; }
-        .code-offer-price { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
-        .code-offer-buy { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 2px; }
+        .code-offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; max-width: 26rem; margin: 1rem auto 0; }
+        .code-offers iframe { width: 100%; height: 100px; border: none; border-radius: 8px; }
+        .price-card.buy-code { min-width: 16rem; }
         .doc-list { display: flex; flex-direction: column; gap: 0.5rem; }
         .doc-list a { padding: 0.5rem 1rem; background: var(--bg-secondary); border-radius: 8px; text-decoration: none; color: var(--text); transition: background 0.2s; }
         .doc-list a:hover { background: var(--hover-bg); }
@@ -328,6 +313,15 @@
                     <p style="font-size: 24px; font-weight: bold;">Free</p>
                     <p>while ads are enabled</p>
                     <p class="text-muted small">Toggle-based: enable ads to activate Premium, disable to stop</p>
+                </div>
+                <div class="price-card buy-code">
+                    <h3><i class="fas fa-ticket-alt me-2" style="color: var(--primary);" aria-hidden="true"></i>Activation code</h3>
+                    <p>Premium for 1 month or 1 year</p>
+                    <p class="text-muted small">For the Google Play version. One code works on up to three devices, the term starts at the first activation</p>
+                    <div class="code-offers">
+                        <iframe src="https://www.getly.store/embed/product/ffe2e462-7593-4c5a-868f-82ffc84b47e8" title="Buy an activation code for 1 month on Getly" loading="lazy"></iframe>
+                        <iframe src="https://www.getly.store/embed/product/391817f6-71c2-4dd7-b6f7-3f8cb5484818" title="Buy an activation code for 1 year on Getly" loading="lazy"></iframe>
+                    </div>
                 </div>
             </div>
 
