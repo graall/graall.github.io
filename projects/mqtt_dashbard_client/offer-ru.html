@@ -4,6 +4,18 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('theme');
+            } catch (e) { /* storage unavailable */ }
+            var theme = (stored === 'dark' || stored === 'light')
+                ? stored
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <meta name="description" content="Публичная оферта на оказание услуг по предоставлению доступа к Премиум-функциям MQTT Dashboard Client" />
     <meta name="author" content="graall" />
     <title>Публичная оферта | MQTT Dashboard Client</title>
@@ -230,7 +242,7 @@
                 MQTT Client
             </div>
             <div class="list-group list-group-flush">
-                <a class="list-group-item list-group-item-action" href="../../index.html"><i class="fas fa-home"></i>Главная</a>
+                <a class="list-group-item list-group-item-action" href="../../index-ru.html"><i class="fas fa-home"></i>Главная</a>
                 <a class="list-group-item list-group-item-action" href="about_app-ru.html"><i class="fas fa-info-circle"></i>О приложении</a>
                 <a class="list-group-item list-group-item-action" href="release-notes-ru.html"><i class="fas fa-tag"></i>Релизы</a>
                 <a class="list-group-item list-group-item-action" href="docs-ru.html"><i class="fas fa-book"></i>Документация</a>
@@ -414,49 +426,87 @@
     </div>
 
     <script>
-        (function() {
-            var theme = localStorage.getItem('theme');
-            if (!theme) {
-                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                localStorage.setItem('theme', theme);
+    // Theme: initial state is set by the head script; keep the icon in sync,
+    // persist manual toggles, follow the system theme while no choice is stored
+    (function() {
+        var html = document.documentElement;
+        var toggle = document.getElementById('themeToggle');
+        var icon = toggle ? toggle.querySelector('i') : null;
+
+        function storedTheme() {
+            try {
+                var stored = localStorage.getItem('theme');
+                return (stored === 'dark' || stored === 'light') ? stored : null;
+            } catch (e) {
+                return null;
             }
-            document.documentElement.setAttribute('data-theme', theme);
-            var icon = document.querySelector('#themeToggle i');
+        }
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
             if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-        })();
+            if (typeof updateThemeImages === 'function') updateThemeImages();
+        }
 
-        document.getElementById('themeToggle').addEventListener('click', function() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            var icon = this.querySelector('i');
-            if (icon) icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        if (toggle) {
+            toggle.addEventListener('click', function() {
+                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                try {
+                    localStorage.setItem('theme', next);
+                } catch (e) { /* storage unavailable */ }
+                applyTheme(next);
+            });
+        }
+
+        // While no preference is stored, follow system theme changes;
+        // a manual toggle persists a choice, after which the system is ignored
+        if (window.matchMedia) {
+            var mq = window.matchMedia('(prefers-color-scheme: dark)');
+            var followSystem = function(e) {
+                if (storedTheme()) return;
+                applyTheme(e.matches ? 'dark' : 'light');
+            };
+            if (mq.addEventListener) mq.addEventListener('change', followSystem);
+            else if (mq.addListener) mq.addListener(followSystem);
+        }
+
+        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    })();
+
+    // Locale toggle: page.html <-> page-ru.html, keeping ?app=1, lang= and the hash
+    (function() {
+        var btn = document.getElementById('localeToggle');
+        if (!btn || btn.hidden) return;
+        var path = window.location.pathname;
+        var filename = path.substring(path.lastIndexOf('/') + 1);
+        if (!filename) {
+            filename = 'index.html';
+        }
+        var isRu = filename.endsWith('-ru.html');
+        var target = null;
+        if (isRu) {
+            target = filename.replace(/-ru\.html$/, '.html');
+        } else if (filename.slice(-5) === '.html') {
+            target = filename.replace(/\.html$/, '') + '-ru.html';
+        }
+        if (!target || target === filename) {
+            btn.hidden = true;
+            return;
+        }
+        // Docs pages keep lang= in sync so the head language redirect does not bounce back
+        var search = window.location.search;
+        var targetLang = isRu ? 'en' : 'ru';
+        if (/[?&]lang=/.test(search)) {
+            search = search.replace(/([?&]lang=)[^&]*/, '$1' + targetLang);
+        } else {
+            search = search ? search + '&lang=' + targetLang : '?lang=' + targetLang;
+        }
+        var dir = path.substring(0, path.lastIndexOf('/') + 1);
+        btn.textContent = isRu ? 'EN' : 'RU';
+        btn.addEventListener('click', function() {
+            window.location.href = dir + target + search + window.location.hash;
         });
-
-        (function() {
-            var btn = document.getElementById('localeToggle');
-            if (!btn) return;
-            var path = window.location.pathname;
-            var filename = path.substring(path.lastIndexOf('/') + 1);
-            var target = null;
-            if (filename.endsWith('-ru.html')) {
-                target = filename.replace('-ru.html', '.html');
-            } else if (filename.endsWith('.html')) {
-                var base = filename.replace('.html', '');
-                target = base + '-ru.html';
-            }
-            if (target && target !== filename) {
-                var targetPath = path.substring(0, path.lastIndexOf('/') + 1) + target;
-                btn.textContent = filename.endsWith('-ru.html') ? 'EN' : 'RU';
-                btn.addEventListener('click', function() {
-                    window.location.href = targetPath;
-                });
-            } else {
-                btn.style.display = 'none';
-            }
-        })();
+    })();
 
         document.getElementById('sidebarToggle').addEventListener('click', function(e) {
             e.stopPropagation();
