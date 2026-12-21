@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://graall.github.io/sitemap.xml
