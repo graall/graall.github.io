@@ -330,44 +330,103 @@
             <ul class="feature-list">
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    XML, JSON, Regex data parsing
+                    Multiple homes (one home is free)
+                    <span class="text-muted"> — Apartment, country house, office: each home has its own groups, widgets and scenarios.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Regex parsing with timestamp extraction
+                    Home screen widgets
+                    <span class="text-muted"> — Control your devices right from the home screen.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Prefix and postfix for incoming data
+                    More properties per widget (up to 32)
+                    <span class="text-muted"> — Whatever does not fit on the card is shown on the widget screen.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Multiple scripts with AND/OR conditions
+                    Advanced scenarios
+                    <span class="text-muted"> — Sound notifications on MQTT events. Several conditions in one scenario, including app start and running on a schedule.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Sound alert scenario
+                    Condition hold and reset
+                    <span class="text-muted"> — A scenario fires only if the condition holds for the set time, and fires again only after the value crosses the reset threshold.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Sending a topic on app startup
+                    Device discovery
+                    <span class="text-muted"> — The app finds devices on the broker and creates widgets for them, sorted into groups.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    LogicalBlock with grouped conditions
+                    Phone as a device (battery level is free)
+                    <span class="text-muted"> — Publish phone data to the broker: network, screen and other sensors.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Third-party SSL certificates (PEM)
+                    Location parameter
+                    <span class="text-muted"> — Latitude and longitude from the message on a map, and a route to the point in a navigation app.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Self-signed certificates
+                    History export (CSV and JSON)
+                    <span class="text-muted"> — Save the value history of parameters to CSV and JSON files.</span>
                 </li>
-                <li class="feature-dev">
-                    <i class="fas fa-palette text-warning me-2"></i>
-                    XY format for Color widget
-                    <span class="badge bg-warning text-dark ms-2">In Development</span>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Protection from accidental commands
+                    <span class="text-muted"> — Confirm commands for important devices to avoid accidental actions.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Send and receive configuration via topic
+                    <span class="text-muted"> — Share the configuration of widgets and scripts with other users connected to your broker.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Connection addresses (the first address is free)
+                    <span class="text-muted"> — Several connection addresses for one broker.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    MQTT 5.0 protocol
+                    <span class="text-muted"> — Connect to the broker using the MQTT 5.0 protocol.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Custom certificates upload
+                    <span class="text-muted"> — TLS/SSL certificates support.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Measurement units (prefix and suffix)
+                    <span class="text-muted"> — A prefix and suffix for text, numeric and regulator widgets: not 42, but 42 °C.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Parse the value with regex
+                    <span class="text-muted"> — Extract the value and its time from a message of any format with a regular expression.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    XY format for the Color widget
+                    <span class="text-muted"> — CIE 1931 xy chromaticity (like Zigbee color_xy) as a color format for your devices.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Extended image archive (up to 500 instead of 20)
+                    <span class="text-muted"> — Keep up to 500 latest images instead of 20.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Screen burn-in protection
+                    <span class="text-muted"> — Periodically shifts the dashboard content by one pixel so a constant picture does not burn into the screen.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Automatic backup
+                    <span class="text-muted"> — Backups daily, weekly or monthly; only the newest ones are kept in the chosen folder.</span>
                 </li>
             </ul>
 
@@ -380,10 +439,6 @@
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
                     JsonPath data and time parsing
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Flexible widget layout on main screen
                 </li>
             </ul>
 
@@ -410,8 +465,8 @@
             </ul>
 
             <div class="footer">
-                <p><strong>Last Updated:</strong> June 21, 2026<br>
-                    <strong>Document Version:</strong> 1.2</p>
+                <p><strong>Last Updated:</strong> December 21, 2026<br>
+                    <strong>Document Version:</strong> 1.3</p>
                 <p>&copy; 2026 IE Evgeny V. Doikov<br>
                     TIN: 263111454680 | PSRNIP: 326237500086973<br>
                     Krasnodar, Krasnodar Krai, Russia<br>

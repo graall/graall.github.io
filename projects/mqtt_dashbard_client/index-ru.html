@@ -337,44 +337,103 @@
             <ul class="feature-list">
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    XML, JSON, Regex парсинг данных
+                    Несколько домов (бесплатно — один дом)
+                    <span class="text-muted"> — Квартира, дача, офис: у каждого дома свои группы, виджеты и сценарии.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Regex-парсинг с извлечением временной метки
+                    Виджеты на главном экране
+                    <span class="text-muted"> — Управляйте устройствами прямо с главного экрана.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Префикс и постфикс для входящих данных
+                    Больше параметров у виджета (до 32)
+                    <span class="text-muted"> — Всё, что не поместилось на карточку, видно на экране виджета.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Множественные скрипты с условиями И/ИЛИ
+                    Расширенные сценарии
+                    <span class="text-muted"> — Звуковые уведомления при событиях MQTT. Несколько условий в одном сценарии, в том числе старт приложения и запуск по расписанию.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Сценарий оповещения звуком
+                    Удержание и сброс условия
+                    <span class="text-muted"> — Сценарий сработает, только если условие продержится заданное время, а повторно — только после того, как значение пересечёт порог сброса.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Отправка заданного топика при запуске программы
+                    Поиск устройств
+                    <span class="text-muted"> — Приложение находит устройства на брокере и создаёт для них виджеты, разложенные по группам.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    LogicalBlock с группировкой условий
+                    Телефон как устройство (заряд батареи — бесплатно)
+                    <span class="text-muted"> — Публикуйте на брокер данные телефона: сеть, экран и другие датчики.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Загрузка сторонних SSL-сертификатов (PEM)
+                    Параметр «Местоположение»
+                    <span class="text-muted"> — Широта и долгота из сообщения на карте и маршрут до точки в навигаторе.</span>
                 </li>
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
-                    Самоподписанные сертификаты
+                    Выгрузка истории (CSV и JSON)
+                    <span class="text-muted"> — Сохраняйте историю значений параметров в файлы CSV и JSON.</span>
                 </li>
-                <li class="feature-dev">
-                    <i class="fas fa-palette text-warning me-2"></i>
-                    XY формат для Color widget
-                    <span class="badge bg-warning text-dark ms-2">В разработке</span>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Защита от случайных команд
+                    <span class="text-muted"> — Подтверждайте отправку команд для важных устройств, чтобы избежать случайных действий.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Отправка и получение конфигурации по топику
+                    <span class="text-muted"> — Делитесь конфигурацией виджетов и скриптов с другими пользователями, подключёнными к вашему брокеру.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Адреса для подключения (первый адрес — бесплатно)
+                    <span class="text-muted"> — Несколько адресов подключения у одного брокера.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Протокол MQTT 5.0
+                    <span class="text-muted"> — Подключение к брокеру по протоколу MQTT 5.0.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Загрузка сторонних сертификатов
+                    <span class="text-muted"> — Поддержка TLS/SSL-сертификатов.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Единицы измерения (префикс и постфикс)
+                    <span class="text-muted"> — Префикс и постфикс для текстового, числового виджета и регулятора: не 42, а 42 °C.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Разбор значения по regex
+                    <span class="text-muted"> — Выделяйте значение и время из сообщения любого формата с помощью регулярного выражения.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Формат XY для виджета «Цвет»
+                    <span class="text-muted"> — Координаты цветности CIE 1931 (как color_xy в Zigbee) как формат цвета для ваших устройств.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Расширенный архив изображений (до 500 вместо 20)
+                    <span class="text-muted"> — Храните до 500 последних изображений вместо 20.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Защита экрана от выгорания
+                    <span class="text-muted"> — Периодически сдвигает содержимое дашборда на один пиксель, чтобы постоянная картинка не выгорела на экране.</span>
+                </li>
+                <li>
+                    <i class="fas fa-check-circle text-success me-2"></i>
+                    Автоматическое копирование
+                    <span class="text-muted"> — Резервные копии ежедневно, еженедельно или ежемесячно; в выбранной папке хранятся только самые новые.</span>
                 </li>
             </ul>
 
@@ -387,10 +446,6 @@
                 <li>
                     <i class="fas fa-check-circle text-success me-2"></i>
                     JsonPath парсинг данных и времени
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Гибкая настройка виджетов на главном экране
                 </li>
             </ul>
 
@@ -417,8 +472,8 @@
             </ul>
 
             <div class="footer">
-                <p><strong>Дата обновления:</strong> 21.06.2026<br>
-                    <strong>Версия документа:</strong> 1.2</p>
+                <p><strong>Дата обновления:</strong> 21.12.2026<br>
+                    <strong>Версия документа:</strong> 1.3</p>
                 <p>&copy; 2026 ИП Дойков Е.В.<br>
                     ИНН: 263111454680 | ОГРНИП: 326237500086973<br>
                     г. Краснодар, Краснодарский край, Россия<br>
