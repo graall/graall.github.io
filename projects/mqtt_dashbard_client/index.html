@@ -16,6 +16,11 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
     <meta name="description" content="MQTT Dashboard Client — powerful Android application for working with MQTT protocol" />
     <meta name="author" content="graall" />
     <title>MQTT Dashboard Client</title>
@@ -226,7 +231,13 @@
         .feature-list { list-style: none; padding: 0; }
         .feature-list li { padding: 0.5rem 0; }
         .feature-dev { opacity: 0.7; }
+        .badge-premium { color: var(--primary); background: transparent; border: 1px solid var(--primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
+        .screenshots-grid img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); }
+        .screenshots-grid figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.375rem; text-align: center; }
         .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-secondary); }
+
+        /* App mode (?app=1): the page is opened inside the app — no site navigation, no buy block */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
 
         [data-theme="dark"] .text-success { color: #7DCEA0 !important; }
         [data-theme="dark"] .text-warning { color: #FFD641 !important; }
@@ -243,7 +254,7 @@
     <div class="border-end" id="sidebar-wrapper">
         <div class="sidebar-heading">
             <img class="avatar-img" src="img/mqtt_dashboard_client.webp" alt="MQTT Dashboard Client" />
-            <span>MQTT Dashboard</span>
+            <span>MQTT Dashboard Client</span>
         </div>
         <div class="list-group list-group-flush">
             <a class="list-group-item list-group-item-action" href="../../index.html">
@@ -257,6 +268,9 @@
             </a>
             <a class="list-group-item list-group-item-action" href="docs.html">
                 <i class="fas fa-book"></i>Documentation
+            </a>
+            <a class="list-group-item list-group-item-action" href="faq.html">
+                <i class="fas fa-question-circle"></i>FAQ
             </a>
             <a class="list-group-item list-group-item-action" href="privacy.html">
                 <i class="fas fa-shield-alt"></i>Privacy Policy
@@ -291,12 +305,8 @@
         <div class="container-fluid py-4 px-4 px-lg-5">
             <!-- Hero -->
             <div class="hero-section">
-                <h1>MQTT Client</h1>
-                <p class="lead mb-0">MQTT Dashboard Client for Android</p>
-                <div class="notice small mt-2">
-                    This is an English translation of the original Russian document.
-                    In case of any discrepancies, the Russian version shall prevail.
-                </div>
+                <h1>MQTT Dashboard Client</h1>
+                <p class="lead mb-0">A control panel for everything that speaks MQTT — Home Assistant, Zigbee2MQTT, Tasmota, Shelly and other smart-home devices.</p>
                 <div class="store-badges">
                     <a href="https://play.google.com/store/apps/details?id=com.doikov.mqttclient" target="_blank">
                         <img src="../../img/google_play_en.png" alt="Google Play" />
@@ -304,8 +314,48 @@
                 </div>
             </div>
 
+            <h2>Screenshots</h2>
+            <div class="row g-3 screenshots-grid">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/01_home_light.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Main screen of the app in the light theme: widget groups Climate, Lighting, Camera and Boiler room" />
+                        <figcaption>Dashboard, light theme</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/01_home.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Main screen of the app in the dark theme: widget groups Climate, Lighting, Camera and Boiler room" />
+                        <figcaption>Dashboard, dark theme</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/03_map.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Details of a tracker widget parameter: value history charts and a location map with the track" />
+                        <figcaption>History charts and location</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/05_scenes.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Scripts tab with scenes and scripts: Good night, Good morning, Movie night, leak and freeze alerts" />
+                        <figcaption>Scripts and scenes</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/07_phone_device.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Phone as a device settings screen: publishing battery, screen and other phone sensors to the broker" />
+                        <figcaption>Phone as a device</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/en/08_device_discovery.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Device discovery search on the broker: a found Pixel 9 device with its detected parameters" />
+                        <figcaption>Device discovery</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <h2>About the Application</h2>
-            <p>MQTT Client (MQTT Dashboard Client) is a powerful Android application designed to work with the MQTT protocol. The application allows connecting to MQTT brokers, subscribing to topics, publishing messages, and visualizing data in a convenient dashboard interface.</p>
+            <p>MQTT Dashboard Client is a powerful Android application designed to work with the MQTT protocol. The application allows connecting to MQTT brokers, subscribing to topics, publishing messages, and visualizing data in a convenient dashboard interface.</p>
 
             <h2>Monetization</h2>
             <p>Access to premium functions depends on your region and on the app version:</p>
@@ -334,122 +384,211 @@
                 </div>
             </div>
 
-            <h2>Premium Features</h2>
+            <h2>Features</h2>
+            <p class="small text-muted">Features with the <span class="badge badge-premium">PREMIUM</span> badge require a Premium subscription or an activation code; the rest are free.</p>
 
-            <ul class="feature-list">
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Multiple homes (one home is free)
-                    <span class="text-muted"> — Apartment, country house, office: each home has its own groups, widgets and scenarios.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Home screen widgets
-                    <span class="text-muted"> — Control your devices right from the home screen.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    More properties per widget (up to 32)
-                    <span class="text-muted"> — Whatever does not fit on the card is shown on the widget screen.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Advanced scenarios
-                    <span class="text-muted"> — Sound notifications on MQTT events. Several conditions in one scenario, including app start and running on a schedule.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Condition hold and reset
-                    <span class="text-muted"> — A scenario fires only if the condition holds for the set time, and fires again only after the value crosses the reset threshold.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Device discovery
-                    <span class="text-muted"> — The app finds devices on the broker and creates widgets for them, sorted into groups.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Phone as a device (battery level is free)
-                    <span class="text-muted"> — Publish phone data to the broker: network, screen and other sensors.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Location parameter
-                    <span class="text-muted"> — Latitude and longitude from the message on a map, and a route to the point in a navigation app.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    History export (CSV and JSON)
-                    <span class="text-muted"> — Save the value history of parameters to CSV and JSON files.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Protection from accidental commands
-                    <span class="text-muted"> — Confirm commands for important devices to avoid accidental actions.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Send and receive configuration via topic
-                    <span class="text-muted"> — Share the configuration of widgets and scripts with other users connected to your broker.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Connection addresses (the first address is free)
-                    <span class="text-muted"> — Several connection addresses for one broker.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    MQTT 5.0 protocol
-                    <span class="text-muted"> — Connect to the broker using the MQTT 5.0 protocol.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Custom certificates upload
-                    <span class="text-muted"> — TLS/SSL certificates support.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Measurement units (prefix and suffix)
-                    <span class="text-muted"> — A prefix and suffix for text, numeric and regulator widgets: not 42, but 42 °C.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Parse the value with regex
-                    <span class="text-muted"> — Extract the value and its time from a message of any format with a regular expression.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    XY format for the Color widget
-                    <span class="text-muted"> — CIE 1931 xy chromaticity (like Zigbee color_xy) as a color format for your devices.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Extended image archive (up to 500 instead of 20)
-                    <span class="text-muted"> — Keep up to 500 latest images instead of 20.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Screen burn-in protection
-                    <span class="text-muted"> — Periodically shifts the dashboard content by one pixel so a constant picture does not burn into the screen.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Automatic backup
-                    <span class="text-muted"> — Backups daily, weekly or monthly; only the newest ones are kept in the chosen folder.</span>
-                </li>
-            </ul>
-
-            <h2>Free Features</h2>
-            <ul class="feature-list">
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Prefix and postfix for outgoing data
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    JsonPath data and time parsing
-                </li>
-            </ul>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Connection</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            MQTT 3.1.1 protocol
+                            <span class="text-muted"> — The default protocol version for connecting to the broker.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Multiple brokers
+                            <span class="text-muted"> — Work with several MQTT brokers at the same time.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Terminal
+                            <span class="text-muted"> — The broker message log with search and filters.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Connection addresses (the first address is free)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Several connection addresses for one broker.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            MQTT 5.0 protocol
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Connect to the broker using the MQTT 5.0 protocol.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Custom certificates upload
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — TLS/SSL certificates support.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Dashboard</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Dashboard widget types
+                            <span class="text-muted"> — Text, Boolean, Switch, Dropdown list, Button, Numeric, Chart, Regulator, Color and Image widgets.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Widget groups
+                            <span class="text-muted"> — Organize widgets by meaning: Sensors, Lighting, Climate.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            App themes
+                            <span class="text-muted"> — System, light or dark; by default the app follows the device theme.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Multiple homes (one home is free)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Apartment, country house, office: each home has its own groups, widgets and scenarios.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Home screen widgets
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Control your devices right from the home screen.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            More properties per widget (up to 32)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Whatever does not fit on the card is shown on the widget screen.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Location parameter
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Latitude and longitude from the message on a map, and a route to the point in a navigation app.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Protection from accidental commands
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Confirm commands for important devices to avoid accidental actions.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Screen burn-in protection
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Periodically shifts the dashboard content by one pixel so a constant picture does not burn into the screen.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            XY format for the Color widget
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — CIE 1931 xy chromaticity (like Zigbee color_xy) as a color format for your devices.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Measurement units (prefix and suffix)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — A prefix and suffix for text, numeric and regulator widgets: not 42, but 42 °C.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Automation</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Scenes
+                            <span class="text-muted"> — A scene sends several messages to different devices with a single tap.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Phone battery level
+                            <span class="text-muted"> — Publish the phone's battery level to the broker.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Advanced scenarios
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Sound notifications on MQTT events. Several conditions in one scenario, including app start and running on a schedule.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Condition hold and reset
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — A scenario fires only if the condition holds for the set time, and fires again only after the value crosses the reset threshold.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Device discovery
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — The app finds devices on the broker and creates widgets for them, sorted into groups.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Phone as a device (battery level is free)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Publish phone data to the broker: network, screen and other sensors.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Data</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            JsonPath data and time parsing
+                            <span class="text-muted"> — Extract a value from a JSON message and a timestamp from a separate field.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Prefix and postfix for outgoing data
+                            <span class="text-muted"> — Format data before sending to the broker.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Manual backup and restore
+                            <span class="text-muted"> — Save the complete app configuration to a file and restore it back.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            History charts
+                            <span class="text-muted"> — Value history as a chart with zoom and scrolling.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            History export (CSV and JSON)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Save the value history of parameters to CSV and JSON files.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Extended image archive (up to 500 instead of 20)
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Keep up to 500 latest images instead of 20.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Automatic backup
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Backups daily, weekly or monthly; only the newest ones are kept in the chosen folder.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Parse the value with regex
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Extract the value and its time from a message of any format with a regular expression.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Send and receive configuration via topic
+                            <span class="badge badge-premium ms-1">PREMIUM</span>
+                            <span class="text-muted"> — Share the configuration of widgets and scripts with other users connected to your broker.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 
             <h2>Documentation</h2>
             <div class="doc-list">
@@ -474,13 +613,10 @@
             </ul>
 
             <div class="footer">
-                <p><strong>Last Updated:</strong> December 21, 2026<br>
-                    <strong>Document Version:</strong> 1.3</p>
                 <p>&copy; 2026 IE Evgeny V. Doikov<br>
                     TIN: 263111454680 | PSRNIP: 326237500086973<br>
                     Krasnodar, Krasnodar Krai, Russia<br>
                     Email: mqtt.client.feedback@gmail.com</p>
-                <p class="small">In case of discrepancies between the Russian and English versions of this document, the Russian version shall prevail.</p>
             </div>
         </div>
     </div>

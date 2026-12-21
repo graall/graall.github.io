@@ -16,6 +16,11 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
     <meta name="description" content="MQTT Dashboard Client - an app for controlling IoT devices via MQTT protocol. Supports Tasmota, Sonoff, ESP8266, Arduino and more." />
     <meta name="author" content="graall" />
     <title>MQTT Dashboard Client | IoT Device Control</title>
@@ -228,6 +233,9 @@
             border-radius: 0 4px 4px 0;
         }
 
+        /* App mode (?app=1): the page is opened inside the app — no site navigation */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
+
         [data-theme="dark"] .card,
         [data-theme="dark"] .card-body,
         [data-theme="dark"] .card-header { background-color: var(--card-bg) !important; color: var(--text) !important; }
@@ -250,7 +258,7 @@
     <div class="border-end" id="sidebar-wrapper">
         <div class="sidebar-heading">
             <img class="avatar-img" src="img/mqtt_dashboard_client.webp" alt="MQTT Dashboard Client" />
-            <span>MQTT Dashboard</span>
+            <span>MQTT Dashboard Client</span>
         </div>
         <div class="list-group list-group-flush">
             <a class="list-group-item list-group-item-action" href="../../index.html">
@@ -264,6 +272,9 @@
             </a>
             <a class="list-group-item list-group-item-action" href="docs.html">
                 <i class="fas fa-book"></i>Documentation
+            </a>
+            <a class="list-group-item list-group-item-action" href="faq.html">
+                <i class="fas fa-question-circle"></i>FAQ
             </a>
             <a class="list-group-item list-group-item-action" href="privacy.html">
                 <i class="fas fa-shield-alt"></i>Privacy Policy
@@ -299,7 +310,7 @@
             <div class="row mb-4">
                 <div class="col-lg-8">
                     <h1 class="fw-bold mb-3">MQTT Dashboard Client</h1>
-                    <p class="lead">A powerful app for controlling IoT devices via MQTT protocol</p>
+                    <p class="lead">A control panel for everything that speaks MQTT — Home Assistant, Zigbee2MQTT, Tasmota, Shelly and other smart-home devices.</p>
 
                     <div class="highlight mb-4">
                         <p>Designed for monitoring and controlling devices that support MQTT protocol, including:</p>

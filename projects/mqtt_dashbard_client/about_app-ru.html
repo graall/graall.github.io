@@ -16,6 +16,11 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
     <meta name="description" content="MQTT Dashboard Client - приложение для управления IoT устройствами через MQTT протокол. Поддержка Tasmota, Sonoff, ESP8266, Arduino и других." />
     <meta name="author" content="graall" />
     <title>MQTT Dashboard Client | Управление IoT устройствами</title>
@@ -245,6 +250,9 @@
         [data-theme="dark"] .text-secondary { color: var(--text-secondary) !important; }
         [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
         [data-theme="dark"] .border-success { border-color: var(--primary) !important; }
+
+        /* App mode (?app=1): the page is opened inside the app — no site navigation */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
     </style>
 </head>
 
@@ -255,7 +263,7 @@
         <div class="border-end" id="sidebar-wrapper">
             <div class="sidebar-heading">
                 <img class="avatar-img" src="img/mqtt_dashboard_client.webp" alt="MQTT Dashboard Client" />
-                <span>MQTT Dashboard</span>
+                <span>MQTT Dashboard Client</span>
             </div>
             <div class="list-group list-group-flush">
                 <a class="list-group-item list-group-item-action" href="../../index-ru.html">
@@ -314,7 +322,7 @@
                 <div class="row mb-4">
                     <div class="col-lg-8">
                         <h1 class="fw-bold mb-3">MQTT Dashboard Client</h1>
-                        <p class="lead">Мощное приложение для управления IoT устройствами через MQTT протокол</p>
+                        <p class="lead">Панель управления для всего, что говорит по MQTT — Home Assistant, Zigbee2MQTT, Tasmota, Shelly и другие умные устройства.</p>
                         
                         <div class="highlight mb-4">
                             <p>Создано для мониторинга и управления устройствами с поддержкой MQTT протокола, включая:</p>

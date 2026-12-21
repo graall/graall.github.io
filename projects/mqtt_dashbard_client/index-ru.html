@@ -16,6 +16,11 @@
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
+    <script>
+        if (/[?&]app=1(&|$)/.test(window.location.search)) {
+            document.documentElement.classList.add('in-app');
+        }
+    </script>
     <meta name="description" content="MQTT Dashboard Client — мощное приложение для Android для работы с MQTT-протоколом" />
     <meta name="author" content="graall" />
     <title>MQTT Dashboard Client</title>
@@ -241,7 +246,13 @@
         .feature-list { list-style: none; padding: 0; }
         .feature-list li { padding: 0.5rem 0; }
         .feature-dev { opacity: 0.7; }
+        .badge-premium { color: var(--primary); background: transparent; border: 1px solid var(--primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
+        .screenshots-grid img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); }
+        .screenshots-grid figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.375rem; text-align: center; }
         .footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-secondary); }
+
+        /* App mode (?app=1): the page is opened inside the app — no site navigation */
+        .in-app #sidebar-wrapper, .in-app .navbar, .in-app .buy-code { display: none !important; }
 
         [data-theme="dark"] .text-success { color: #7DCEA0 !important; }
         [data-theme="dark"] .text-warning { color: #FFD641 !important; }
@@ -257,7 +268,7 @@
     <div class="border-end" id="sidebar-wrapper">
         <div class="sidebar-heading">
             <img class="avatar-img" src="img/mqtt_dashboard_client.webp" alt="MQTT Dashboard Client" />
-            <span>MQTT Dashboard</span>
+            <span>MQTT Dashboard Client</span>
         </div>
         <div class="list-group list-group-flush">
             <a class="list-group-item list-group-item-action" href="../../index-ru.html">
@@ -311,8 +322,8 @@
         <div class="container-fluid py-4 px-4 px-lg-5">
             <!-- Hero -->
             <div class="hero-section">
-                <h1>MQTT Client</h1>
-                <p class="lead mb-0">MQTT Dashboard Client для Android</p>
+                <h1>MQTT Dashboard Client</h1>
+                <p class="lead mb-0">Панель управления для всего, что говорит по MQTT — Home Assistant, Zigbee2MQTT, Tasmota, Shelly и другие умные устройства.</p>
                 <div class="store-badges">
                     <a href="https://www.rustore.ru/catalog/app/com.doikov.mqttclient.rustore" target="_blank">
                         <img src="../../img/rustore.png" alt="RuStore" />
@@ -323,8 +334,48 @@
                 </div>
             </div>
 
+            <h2>Скриншоты</h2>
+            <div class="row g-3 screenshots-grid">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/01_home_light.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Главный экран приложения в светлой теме: группы виджетов Климат, Освещение, Камера и Котельная" />
+                        <figcaption>Дашборд, светлая тема</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/01_home.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Главный экран приложения в тёмной теме: группы виджетов Климат, Освещение, Камера и Котельная" />
+                        <figcaption>Дашборд, тёмная тема</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/03_map.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Экран параметра виджета-трекера: графики истории значений и карта с маршрутом" />
+                        <figcaption>Графики истории и местоположение</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/05_scenes.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Вкладка сценариев со сценами и скриптами: «Спокойной ночи», «Доброе утро», «Киновечер», «Протечка», «Мороз»" />
+                        <figcaption>Скрипты и сцены</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/07_phone_device.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Экран настроек «Телефон как устройство»: публикация батареи, экрана и других датчиков телефона на брокер" />
+                        <figcaption>Телефон как устройство</figcaption>
+                    </figure>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <figure class="mb-0">
+                        <img src="img/screens/ru/08_device_discovery.webp" width="480" height="1071" loading="lazy" decoding="async" alt="Поиск устройств по брокеру: найденное устройство Pixel 9 со списком обнаруженных параметров" />
+                        <figcaption>Поиск устройств</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <h2>О приложении</h2>
-            <p>MQTT Client (MQTT Dashboard Client) — это мощное приложение для Android, предназначенное для работы с MQTT-протоколом. Приложение позволяет подключаться к MQTT-брокерам, подписываться на топики, публиковать сообщения и визуализировать данные в удобном dashboard-интерфейсе.</p>
+            <p>MQTT Dashboard Client — это мощное приложение для Android, предназначенное для работы с MQTT-протоколом. Приложение позволяет подключаться к MQTT-брокерам, подписываться на топики, публиковать сообщения и визуализировать данные в удобном dashboard-интерфейсе.</p>
 
             <h2>Монетизация</h2>
             <p>Доступ к премиум-функциям зависит от вашего региона и версии приложения:</p>
@@ -344,122 +395,211 @@
                 </div>
             </div>
 
-            <h2>Премиум-функции</h2>
+            <h2>Возможности</h2>
+            <p class="small text-muted">Функции со значком <span class="badge badge-premium">ПРЕМИУМ</span> требуют подписку Premium или код активации; остальные бесплатны.</p>
 
-            <ul class="feature-list">
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Несколько домов (бесплатно — один дом)
-                    <span class="text-muted"> — Квартира, дача, офис: у каждого дома свои группы, виджеты и сценарии.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Виджеты на главном экране
-                    <span class="text-muted"> — Управляйте устройствами прямо с главного экрана.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Больше параметров у виджета (до 32)
-                    <span class="text-muted"> — Всё, что не поместилось на карточку, видно на экране виджета.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Расширенные сценарии
-                    <span class="text-muted"> — Звуковые уведомления при событиях MQTT. Несколько условий в одном сценарии, в том числе старт приложения и запуск по расписанию.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Удержание и сброс условия
-                    <span class="text-muted"> — Сценарий сработает, только если условие продержится заданное время, а повторно — только после того, как значение пересечёт порог сброса.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Поиск устройств
-                    <span class="text-muted"> — Приложение находит устройства на брокере и создаёт для них виджеты, разложенные по группам.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Телефон как устройство (заряд батареи — бесплатно)
-                    <span class="text-muted"> — Публикуйте на брокер данные телефона: сеть, экран и другие датчики.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Параметр «Местоположение»
-                    <span class="text-muted"> — Широта и долгота из сообщения на карте и маршрут до точки в навигаторе.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Выгрузка истории (CSV и JSON)
-                    <span class="text-muted"> — Сохраняйте историю значений параметров в файлы CSV и JSON.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Защита от случайных команд
-                    <span class="text-muted"> — Подтверждайте отправку команд для важных устройств, чтобы избежать случайных действий.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Отправка и получение конфигурации по топику
-                    <span class="text-muted"> — Делитесь конфигурацией виджетов и скриптов с другими пользователями, подключёнными к вашему брокеру.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Адреса для подключения (первый адрес — бесплатно)
-                    <span class="text-muted"> — Несколько адресов подключения у одного брокера.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Протокол MQTT 5.0
-                    <span class="text-muted"> — Подключение к брокеру по протоколу MQTT 5.0.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Загрузка сторонних сертификатов
-                    <span class="text-muted"> — Поддержка TLS/SSL-сертификатов.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Единицы измерения (префикс и постфикс)
-                    <span class="text-muted"> — Префикс и постфикс для текстового, числового виджета и регулятора: не 42, а 42 °C.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Разбор значения по regex
-                    <span class="text-muted"> — Выделяйте значение и время из сообщения любого формата с помощью регулярного выражения.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Формат XY для виджета «Цвет»
-                    <span class="text-muted"> — Координаты цветности CIE 1931 (как color_xy в Zigbee) как формат цвета для ваших устройств.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Расширенный архив изображений (до 500 вместо 20)
-                    <span class="text-muted"> — Храните до 500 последних изображений вместо 20.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Защита экрана от выгорания
-                    <span class="text-muted"> — Периодически сдвигает содержимое дашборда на один пиксель, чтобы постоянная картинка не выгорела на экране.</span>
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Автоматический бэкап
-                    <span class="text-muted"> — Резервные копии ежедневно, еженедельно или ежемесячно; в выбранной папке хранятся только самые новые.</span>
-                </li>
-            </ul>
-
-            <h2>Бесплатные функции</h2>
-            <ul class="feature-list">
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    Префикс и постфикс для исходящих данных
-                </li>
-                <li>
-                    <i class="fas fa-check-circle text-success me-2"></i>
-                    JsonPath парсинг данных и времени
-                </li>
-            </ul>
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Подключение</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Протокол MQTT 3.1.1
+                            <span class="text-muted"> — Версия протокола по умолчанию для подключения к брокеру.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Несколько брокеров
+                            <span class="text-muted"> — Одновременная работа с несколькими MQTT-брокерами.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Терминал
+                            <span class="text-muted"> — Журнал сообщений брокера с поиском и фильтрами.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Адреса для подключения (первый адрес — бесплатно)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Несколько адресов подключения у одного брокера.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Протокол MQTT 5.0
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Подключение к брокеру по протоколу MQTT 5.0.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Загрузка сторонних сертификатов
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Поддержка TLS/SSL-сертификатов.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Дашборд</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Типы виджетов
+                            <span class="text-muted"> — Текст, Логический, Переключатель, Выпадающий список, Кнопка, Числовой, График, Регулятор, Цвет и Изображение.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Группы виджетов
+                            <span class="text-muted"> — Разложите виджеты по смыслу: датчики, освещение, климат.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Темы оформления
+                            <span class="text-muted"> — Системная, светлая или тёмная; по умолчанию приложение следует за устройством.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Несколько домов (бесплатно — один дом)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Квартира, дача, офис: у каждого дома свои группы, виджеты и сценарии.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Виджеты на главном экране
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Управляйте устройствами прямо с главного экрана.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Больше параметров у виджета (до 32)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Всё, что не поместилось на карточку, видно на экране виджета.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Параметр «Местоположение»
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Широта и долгота из сообщения на карте и маршрут до точки в навигаторе.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Защита от случайных команд
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Подтверждайте отправку команд для важных устройств, чтобы избежать случайных действий.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Защита экрана от выгорания
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Периодически сдвигает содержимое дашборда на один пиксель, чтобы постоянная картинка не выгорела на экране.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Формат XY для виджета «Цвет»
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Координаты цветности CIE 1931 (как color_xy в Zigbee) как формат цвета для ваших устройств.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Единицы измерения (префикс и постфикс)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Префикс и постфикс для текстового, числового виджета и регулятора: не 42, а 42 °C.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Автоматизация</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Сцены
+                            <span class="text-muted"> — Сцена одним нажатием отправляет несколько сообщений разным устройствам.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Заряд батареи телефона
+                            <span class="text-muted"> — Публикация уровня заряда батареи телефона на брокер.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Расширенные сценарии
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Звуковые уведомления при событиях MQTT. Несколько условий в одном сценарии, в том числе старт приложения и запуск по расписанию.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Удержание и сброс условия
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Сценарий сработает, только если условие продержится заданное время, а повторно — только после того, как значение пересечёт порог сброса.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Поиск устройств
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Приложение находит устройства на брокере и создаёт для них виджеты, разложенные по группам.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Телефон как устройство (заряд батареи — бесплатно)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Публикуйте на брокер данные телефона: сеть, экран и другие датчики.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h5 mt-3">Данные</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            JsonPath парсинг данных и времени
+                            <span class="text-muted"> — Извлечение значения из JSON-сообщения и времени из отдельного поля.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Префикс и постфикс для исходящих данных
+                            <span class="text-muted"> — Форматирование данных перед отправкой на брокер.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Ручной бэкап и восстановление
+                            <span class="text-muted"> — Сохранение полной конфигурации приложения в файл и восстановление из него.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Графики истории
+                            <span class="text-muted"> — История значений в виде графика с масштабированием и прокруткой.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Выгрузка истории (CSV и JSON)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Сохраняйте историю значений параметров в файлы CSV и JSON.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Расширенный архив изображений (до 500 вместо 20)
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Храните до 500 последних изображений вместо 20.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Автоматический бэкап
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Резервные копии ежедневно, еженедельно или ежемесячно; в выбранной папке хранятся только самые новые.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Разбор значения по regex
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Выделяйте значение и время из сообщения любого формата с помощью регулярного выражения.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Отправка и получение конфигурации по топику
+                            <span class="badge badge-premium ms-1">ПРЕМИУМ</span>
+                            <span class="text-muted"> — Делитесь конфигурацией виджетов и скриптов с другими пользователями, подключёнными к вашему брокеру.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 
             <h2>Документация</h2>
             <div class="doc-list">
@@ -484,13 +624,10 @@
             </ul>
 
             <div class="footer">
-                <p><strong>Дата обновления:</strong> 21.12.2026<br>
-                    <strong>Версия документа:</strong> 1.3</p>
                 <p>&copy; 2026 ИП Дойков Е.В.<br>
                     ИНН: 263111454680 | ОГРНИП: 326237500086973<br>
                     г. Краснодар, Краснодарский край, Россия<br>
                     Email: mqtt.client.feedback@gmail.com</p>
-                <p class="small">In case of discrepancies between the Russian and English versions of this document, the Russian version shall prevail.</p>
             </div>
         </div>
     </div>
