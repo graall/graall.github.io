@@ -25,6 +25,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
     <style>
         :root {
             --primary: #3F5F90;
@@ -34,7 +35,7 @@
             --bg-tertiary: #EFEDF1;
             --text: #1A1C1E;
             --text-secondary: #3F434A;
-            --text-muted: #787B83;
+            --text-muted: #60636C;
             --border: #E0E2EB;
             --sidebar-bg: #EFEDF1;
             --sidebar-text: #3F434A;
@@ -54,7 +55,7 @@
             --bg-tertiary: #1E2022;
             --text: #FCFAFE;
             --text-secondary: #C8CAD4;
-            --text-muted: #80838B;
+            --text-muted: #8E9199;
             --border: #43474E;
             --sidebar-bg: #1E2022;
             --sidebar-text: #C8CAD4;
@@ -66,43 +67,7 @@
             --link: #A7C8FF;
         }
 
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        #sidebar-wrapper {
-            width: 260px;
-            min-width: 260px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            transition: margin-left 0.3s;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .sidebar-heading {
-            padding: 1.25rem 1rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
         .avatar-img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
-
-        .list-group-flush { flex: 1; padding: 0.5rem 0; }
 
         .list-group-item {
             border: none;
@@ -115,7 +80,7 @@
             gap: 0.625rem;
             text-decoration: none;
             transition: background 0.15s, color 0.15s;
-            margin: 0 0.5rem;
+            margin: 0 0.5rem; width: auto;
             border-radius: 6px;
         }
 
@@ -139,8 +104,6 @@
 
         .navbar .navbar-brand { font-size: 1rem; font-weight: 600; color: var(--text); }
 
-        .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
-
         .theme-toggle {
             background: none;
             border: 1px solid var(--border);
@@ -152,8 +115,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-
-        .theme-toggle:hover { background: var(--hover-bg); }
 
         .locale-toggle {
             background: none;
@@ -167,7 +128,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-        .locale-toggle:hover { background: var(--hover-bg); }
 
         .sidebar-toggle {
             background: none;
@@ -180,7 +140,7 @@
             transition: background 0.15s;
         }
 
-        .sidebar-toggle:hover { background: var(--hover-bg); }
+        
 
         @media (max-width: 768px) {
             #sidebar-wrapper {
@@ -219,8 +179,7 @@
             height: 100%;
             background-color: var(--card-bg);
         }
-        .feature-card:hover { transform: translateY(-5px); }
-        .feature-icon { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+
         .store-badge { transition: transform 0.3s; margin-right: 15px; }
         .store-badge:hover { transform: scale(1.05); }
         .device-badge { background-color: var(--bg-tertiary); color: var(--text-secondary); margin: 0.2rem; }
@@ -269,6 +228,129 @@
         [data-theme="dark"] .text-secondary { color: var(--text-secondary) !important; }
         [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
         [data-theme="dark"] .bg-light { background-color: var(--card-bg) !important; }
+
+        /* ===== Release notes page-specific: version list + collapsible previous versions ===== */
+        .release-anchor {
+            display: block;
+            height: 0;
+            overflow: hidden;
+            scroll-margin-top: 72px; /* sticky navbar (~50px) + margin */
+        }
+
+        .release-version-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.375rem;
+            margin: 0.375rem 0 0;
+        }
+
+        .release-version-list-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-right: 0.25rem;
+        }
+
+        /* The list takes the whole row, so the label keeps its own line above the chips */
+        .release-version-chips {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.375rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        .version-chip {
+            display: inline-block;
+            padding: 0.125rem 0.625rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 0.8125rem;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .version-chip:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            text-decoration: none;
+        }
+
+        details.release-version {
+            border: none;
+            border-radius: 10px;
+            background: var(--card-bg);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 8px;
+            scroll-margin-top: 72px;
+        }
+
+        /* Version separators between collapsible version blocks: hidden — the blocks
+           already look like cards, and the hr margins made the collapsed list too airy */
+        .release-version + hr { display: none; }
+
+        details.release-version > summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.875rem 1.25rem;
+            cursor: pointer;
+            list-style: none;
+            color: var(--text);
+            border-radius: 10px;
+            scroll-margin-top: 72px;
+        }
+
+        details.release-version > summary::-webkit-details-marker { display: none; }
+
+        details.release-version > summary:hover { background: var(--bg-secondary); }
+
+        details.release-version > summary h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            line-height: 1.4;
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        details.release-version > summary .release-chevron {
+            flex: 0 0 auto;
+            color: var(--primary);
+            font-size: 0.9rem;
+            transition: transform 0.2s ease;
+        }
+
+        details.release-version[open] > summary .release-chevron {
+            transform: rotate(180deg);
+        }
+
+        details.release-version > summary:focus,
+        details.release-version > summary:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+        }
+
+        .release-version-body {
+            padding: 0 1.25rem 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .release-version-body > :first-child { margin-top: 0.5rem !important; }
+        /* cancel the last card's mb-4 so the gap to the next version stays 1–1.5rem */
+        .release-version-body > :last-child { margin-bottom: 0 !important; }
+
+        @media (max-width: 576px) {
+            details.release-version > summary { padding: 0.75rem 1rem; }
+            .release-version-body { padding: 0 1rem 1rem; }
+        }
+
     </style>
     <link rel="canonical" href="https://graall.github.io/projects/mqtt_dashbard_client/release-notes.html" />
     <link rel="alternate" hreflang="en" href="https://graall.github.io/projects/mqtt_dashbard_client/release-notes.html" />
@@ -292,7 +374,7 @@
 </head>
 
 <body>
-    <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <div id="sidebar-overlay"></div>
     <div class="d-flex" id="wrapper">
         <!-- Sidebar -->
         <div class="border-end" id="sidebar-wrapper">
@@ -321,11 +403,11 @@
             <nav class="navbar">
                 <div class="container-fluid d-flex align-items-center justify-content-between">
                     <div class="d-flex align-items-center gap-2">
-                        <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu" aria-controls="sidebar-wrapper"><i class="fas fa-bars"></i></button>
                         <span class="navbar-brand d-none d-sm-inline">Release Notes</span>
                     </div>
                     <div class="nav-controls">
-                        <button class="locale-toggle" id="localeToggle">RU</button>
+                        <button class="locale-toggle" id="localeToggle" aria-label="RU — switch to Russian">RU</button>
                         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
                     </div>
                 </div>
@@ -334,10 +416,39 @@
             <!-- Content -->
             <div class="container-fluid py-4 px-4 px-lg-5">
                 <!-- Header -->
+                <a id="v1-25-0" class="release-anchor"></a>
                 <div class="row mb-4">
                     <div class="col-12">
                         <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Release Notes — Version 1.25.0</h1>
                         <p class="lead">What's new in MQTT Dashboard Client</p>
+                        <div class="release-version-list">
+                            <span class="release-version-list-label" id="release-version-list-label">Versions:</span>
+                            <ul class="release-version-chips" aria-labelledby="release-version-list-label">
+                            <li><a class="version-chip" href="#v1-25-0">1.25.0</a></li>
+                            <li><a class="version-chip" href="#v1-24-3">1.24.3</a></li>
+                            <li><a class="version-chip" href="#v1-24-2">1.24.2</a></li>
+                            <li><a class="version-chip" href="#v1-24-1">1.24.1</a></li>
+                            <li><a class="version-chip" href="#v1-24-0">1.24.0</a></li>
+                            <li><a class="version-chip" href="#v1-23-4">1.23.4</a></li>
+                            <li><a class="version-chip" href="#v1-23-3">1.23.3</a></li>
+                            <li><a class="version-chip" href="#v1-23-2">1.23.2</a></li>
+                            <li><a class="version-chip" href="#v1-23-1">1.23.1</a></li>
+                            <li><a class="version-chip" href="#v1-23-0">1.23.0</a></li>
+                            <li><a class="version-chip" href="#v1-22-1">1.22.1</a></li>
+                            <li><a class="version-chip" href="#v1-22-0">1.22.0</a></li>
+                            <li><a class="version-chip" href="#v1-21-0">1.21.0</a></li>
+                            <li><a class="version-chip" href="#v1-20-0">1.20.0</a></li>
+                            <li><a class="version-chip" href="#v1-19-10">1.19.10</a></li>
+                            <li><a class="version-chip" href="#v1-19-9">1.19.9</a></li>
+                            <li><a class="version-chip" href="#v1-19-8">1.19.8</a></li>
+                            <li><a class="version-chip" href="#v1-19-7">1.19.7</a></li>
+                            <li><a class="version-chip" href="#v1-19-6">1.19.6</a></li>
+                            <li><a class="version-chip" href="#v1-19-4">1.19.4</a></li>
+                            <li><a class="version-chip" href="#v1-19-3">1.19.3</a></li>
+                            <li><a class="version-chip" href="#v1-19-2">1.19.2</a></li>
+                            <li><a class="version-chip" href="#v1-19-1">1.19.1</a></li>
+                            <li><a class="version-chip" href="#v1-19-0">1.19.0</a></li>
+                            </ul>
                     </div>
                 </div>
 
@@ -1228,11 +1339,12 @@
                 </div>
 
                 <!-- === PREVIOUS VERSION 1.24.3 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-24-3" open>
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.3</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.24.3 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1249,14 +1361,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.24.2 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-24-2" open>
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.2</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.24.2 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1327,14 +1442,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.24.1 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-24-1">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.1</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.24.1 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1350,14 +1468,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.24.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-24-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.24.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1616,14 +1737,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.23.4 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-23-4">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.23.4</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.23.4 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1639,14 +1763,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.23.3 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-23-3">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.23.3</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.23.3 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1668,14 +1795,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.23.2 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-23-2">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.23.2</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.23.2 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1696,14 +1826,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.23.1 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-23-1">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.23.1</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES &amp; IMPROVEMENTS 1.23.1 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1730,14 +1863,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.23.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-23-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.23.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.23.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2094,14 +2230,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.22.1 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-22-1">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.22.1</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === BUG FIXES 1.22.1 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2115,14 +2254,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.22.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-22-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.22.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.22.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2312,14 +2454,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.21.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-21-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.21.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.21.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2459,14 +2604,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.20.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-20-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.20.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.20.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2591,14 +2739,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.19.10 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-10">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.10</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES 1.19.10 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2623,14 +2774,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.9 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-9">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.9</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2653,14 +2807,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.8 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-8">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.8</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2672,14 +2829,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.7 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-7">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.7</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2695,14 +2855,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.6 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-6">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.6</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2714,14 +2877,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.4 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-4">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.4</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2738,14 +2904,17 @@
                         <h3 class="h4 mb-3"><i class="fas fa-check-circle text-success me-2"></i> Fixed widget cloning and parameter copying errors</h3>
                     </div>
                 </div>
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.3 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-3">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.3</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2755,14 +2924,17 @@
                         <h3 class="h4 mb-3"><i class="fas fa-check-circle text-success me-2"></i>Fixed errors when creating 2+ widget parameters</h3>
                     </div>
                 </div>
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === FIXES 1.19.2 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-2">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.2</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
                     <i class="fas fa-bug text-danger me-2"></i>Bug Fixes
                 </h2>
@@ -2777,14 +2949,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.19.1 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-1">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.1</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === FIXES 1.19.1 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -2814,14 +2989,17 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.19.0 === -->
-                <div class="row mb-4">
-                    <div class="col-12">
+                <details class="release-version" id="v1-19-0">
+                    <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.19.0</h2>
-                    </div>
-                </div>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- IMPROVEMENTS 1.19.0 -->
                 <h3 class="fw-bold mb-3 pb-2 border-bottom">
@@ -3049,6 +3227,8 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
                 <!-- Footer -->
                 <div class="mt-5 p-4 bg-light rounded">
                     <div class="row">
@@ -3077,108 +3257,53 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/site.js"></script>
+
+    <!-- Release notes (page-specific): reveal the version block matching the URL hash.
+         The native anchor jump happens before the opened details content is laid out, so
+         after opening we scroll again; the manual offset also keeps the target clear of
+         the sticky navbar on engines without scroll-margin support. -->
     <script>
-    // Theme: initial state is set by the head script; keep the icon in sync,
-    // persist manual toggles, follow the system theme while no choice is stored
     (function() {
-        var html = document.documentElement;
-        var toggle = document.getElementById('themeToggle');
-        var icon = toggle ? toggle.querySelector('i') : null;
+        // Scrolls to `top` at once even under the smooth scrolling that Bootstrap's reboot
+        // sets on :root (its two-argument window.scrollTo would animate as well)
+        function scrollAtOnce(top) {
+            var html = document.documentElement;
+            var previous = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            window.scrollTo(0, top > 0 ? Math.round(top) : 0);
+            html.style.scrollBehavior = previous;
+        }
 
-        function storedTheme() {
-            try {
-                var stored = localStorage.getItem('theme');
-                return (stored === 'dark' || stored === 'light') ? stored : null;
-            } catch (e) {
-                return null;
+        function prefersReducedMotion() {
+            return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        }
+
+        function revealHashTarget(instant) {
+            if (!location.hash || location.hash.length < 2) return;
+            var target = document.getElementById(location.hash.slice(1));
+            if (!target) return;
+            var el = target;
+            while (el && el !== document.body) {
+                if (el.tagName === 'DETAILS' && !el.open) {
+                    el.open = true;
+                }
+                el = el.parentElement;
             }
-        }
-
-        function applyTheme(theme) {
-            html.setAttribute('data-theme', theme);
-            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            if (typeof updateThemeImages === 'function') updateThemeImages();
-        }
-
-        if (toggle) {
-            toggle.addEventListener('click', function() {
-                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (e) { /* storage unavailable */ }
-                applyTheme(next);
-            });
-        }
-
-        // While no preference is stored, follow system theme changes;
-        // a manual toggle persists a choice, after which the system is ignored
-        if (window.matchMedia) {
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            var followSystem = function(e) {
-                if (storedTheme()) return;
-                applyTheme(e.matches ? 'dark' : 'light');
-            };
-            if (mq.addEventListener) mq.addEventListener('change', followSystem);
-            else if (mq.addListener) mq.addListener(followSystem);
-        }
-
-        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    })();
-
-        document.getElementById('sidebarToggle').addEventListener('click', function(e) {
-            e.stopPropagation();
-            var wrapper = document.getElementById('wrapper');
-            var overlay = document.getElementById('sidebar-overlay');
-            var sidebar = document.getElementById('sidebar-wrapper');
-            if (window.innerWidth <= 768) {
-                sidebar.classList.toggle('show');
-                overlay.classList.toggle('show');
+            var navbar = document.querySelector('.navbar');
+            var offset = (navbar ? navbar.offsetHeight : 0) + 12;
+            var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            if (instant || prefersReducedMotion()) {
+                scrollAtOnce(top);
             } else {
-                wrapper.classList.toggle('toggled');
+                window.scrollTo({ top: top > 0 ? Math.round(top) : 0, behavior: 'smooth' });
             }
-        });
-
-        function closeSidebar() {
-            document.getElementById('sidebar-wrapper').classList.remove('show');
-            document.getElementById('sidebar-overlay').classList.remove('show');
         }
-
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Locale toggle: page.html <-> page-ru.html, keeping ?app=1, lang= and the hash
-    (function() {
-        var btn = document.getElementById('localeToggle');
-        if (!btn || btn.hidden) return;
-        var path = window.location.pathname;
-        var filename = path.substring(path.lastIndexOf('/') + 1);
-        if (!filename) {
-            filename = 'index.html';
-        }
-        var isRu = filename.endsWith('-ru.html');
-        var target = null;
-        if (isRu) {
-            target = filename.replace(/-ru\.html$/, '.html');
-        } else if (filename.slice(-5) === '.html') {
-            target = filename.replace(/\.html$/, '') + '-ru.html';
-        }
-        if (!target || target === filename) {
-            btn.hidden = true;
-            return;
-        }
-        // Docs pages keep lang= in sync so the head language redirect does not bounce back
-        var search = window.location.search;
-        var targetLang = isRu ? 'en' : 'ru';
-        if (/[?&]lang=/.test(search)) {
-            search = search.replace(/([?&]lang=)[^&]*/, '$1' + targetLang);
-        } else {
-            search = search ? search + '&lang=' + targetLang : '?lang=' + targetLang;
-        }
-        var dir = path.substring(0, path.lastIndexOf('/') + 1);
-        btn.textContent = isRu ? 'EN' : 'RU';
-        btn.addEventListener('click', function() {
-            window.location.href = dir + target + search + window.location.hash;
-        });
+        // Cold load: the native jump is already done, land at once; a chip click keeps the smooth scroll
+        document.addEventListener('DOMContentLoaded', function () { revealHashTarget(true); });
+        window.addEventListener('hashchange', function () { revealHashTarget(false); });
     })();
-</script>
+    </script>
+
 </body>
 </html>

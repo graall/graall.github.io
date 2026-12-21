@@ -39,6 +39,7 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon_mqtt_dashboard_client.ico" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
     <style>
         :root {
             --primary: #3F5F90;
@@ -48,7 +49,7 @@
             --bg-tertiary: #EFEDF1;
             --text: #1A1C1E;
             --text-secondary: #3F434A;
-            --text-muted: #787B83;
+            --text-muted: #60636C;
             --border: #E0E2EB;
             --sidebar-bg: #EFEDF1;
             --sidebar-text: #3F434A;
@@ -68,7 +69,7 @@
             --bg-tertiary: #1E2022;
             --text: #FCFAFE;
             --text-secondary: #C8CAD4;
-            --text-muted: #80838B;
+            --text-muted: #8E9199;
             --border: #43474E;
             --sidebar-bg: #1E2022;
             --sidebar-text: #C8CAD4;
@@ -80,43 +81,7 @@
             --link: #A7C8FF;
         }
 
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        #sidebar-wrapper {
-            width: 260px;
-            min-width: 260px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            transition: margin-left 0.3s;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .sidebar-heading {
-            padding: 1.25rem 1rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
         .avatar-img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
-
-        .list-group-flush { flex: 1; padding: 0.5rem 0; }
 
         .list-group-item {
             border: none;
@@ -129,7 +94,7 @@
             gap: 0.625rem;
             text-decoration: none;
             transition: background 0.15s, color 0.15s;
-            margin: 0 0.5rem;
+            margin: 0 0.5rem; width: auto;
             border-radius: 6px;
         }
 
@@ -153,8 +118,6 @@
 
         .navbar .navbar-brand { font-size: 1rem; font-weight: 600; color: var(--text); }
 
-        .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
-
         .theme-toggle {
             background: none;
             border: 1px solid var(--border);
@@ -166,8 +129,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-
-        .theme-toggle:hover { background: var(--hover-bg); }
 
         .locale-toggle {
             background: none;
@@ -181,7 +142,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-        .locale-toggle:hover { background: var(--hover-bg); }
 
         .sidebar-toggle {
             background: none;
@@ -194,7 +154,7 @@
             transition: background 0.15s;
         }
 
-        .sidebar-toggle:hover { background: var(--hover-bg); }
+        
 
         @media (max-width: 768px) {
             #sidebar-wrapper {
@@ -256,6 +216,87 @@
         [data-theme="dark"] .bg-warning { background-color: #b8960f !important; }
         [data-theme="dark"] .bg-light { background-color: var(--card-bg) !important; }
 
+        /* Native form controls (the search field) follow the active theme */
+        :root { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+
+        /* Documentation search: the result list is built at runtime from the page DOM */
+        .doc-search { margin-bottom: 1.5rem; max-width: 520px; }
+        .doc-search-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.375rem; }
+        .doc-search-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--text);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .doc-search-input:focus,
+        .doc-search-input:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+        .doc-search-results {
+            margin: 0.5rem 0 0;
+            padding: 0.25rem;
+            list-style: none;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        .doc-search-results[hidden] { display: none; }
+        .doc-search-empty { padding: 0.5rem 0.625rem; color: var(--text-muted); font-size: 0.925rem; }
+        .doc-search-results a {
+            display: block;
+            padding: 0.4rem 0.625rem;
+            border-radius: 6px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.925rem;
+            line-height: 1.45;
+        }
+        .doc-search-results a:hover { background-color: var(--hover-bg); color: var(--text); }
+        .doc-search-results a:focus,
+        .doc-search-results a:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+        .doc-search-section { color: var(--text-muted); }
+        .doc-search-target { color: var(--primary); font-weight: 600; }
+
+        /* Back to top: fixed bottom-right, shown only after scrolling down.
+           z-index 150 sits between the navbar (100) and the mobile sidebar (200)/overlay (199). */
+        .back-to-top {
+            position: fixed;
+            right: max(1rem, env(safe-area-inset-right, 0px));
+            bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+            z-index: 150;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background-color: var(--card-bg);
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s, background-color 0.15s;
+        }
+        .back-to-top.is-visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background-color: var(--hover-bg); }
+        .back-to-top:focus,
+        .back-to-top:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+        /* Keep anchored sections, cards and widget-config panels visible below the sticky
+           navbar (about 57px tall) when jumped to */
+        .doc-section, .doc-card, #widgetConfigAccordion .collapse { scroll-margin-top: 4.5rem; }
+
         /* App mode (?app=1): the page is opened inside the app — no site navigation, no feedback block */
         .in-app #sidebar-wrapper, .in-app .navbar, .in-app .feedback-footer { display: none !important; }
     </style>
@@ -280,7 +321,7 @@
 </head>
 
 <body>
-<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div id="sidebar-overlay"></div>
 <div class="d-flex" id="wrapper">
     <!-- Sidebar -->
     <div class="border-end" id="sidebar-wrapper">
@@ -306,11 +347,11 @@
         <nav class="navbar">
           <div class="container-fluid d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-2">
-              <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+              <button class="sidebar-toggle" id="sidebarToggle" aria-label="Menu" aria-controls="sidebar-wrapper"><i class="fas fa-bars"></i></button>
               <span class="navbar-brand d-none d-sm-inline">Documentation</span>
             </div>
             <div class="nav-controls">
-              <button class="locale-toggle" id="localeToggle">RU</button>
+              <button class="locale-toggle" id="localeToggle" aria-label="RU — switch to Russian">RU</button>
               <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
             </div>
           </div>
@@ -319,6 +360,16 @@
         <div class="container-fluid py-4 px-4 px-lg-5">
             <h1 class="fw-bold mb-3"><i class="fas fa-book text-success me-2"></i>Documentation</h1>
             <p class="lead mb-4">Complete guide to setting up and using MQTT Dashboard Client</p>
+
+            <!-- Documentation search: results are built at runtime from the sections below
+                 (kept in the content area so it also shows in ?app=1 mode where the navbar is hidden) -->
+            <div class="doc-search" role="search">
+                <label class="doc-search-label" for="docSearchInput">Search the documentation</label>
+                <input type="search" id="docSearchInput" class="doc-search-input" autocomplete="off"
+                       placeholder="Search the documentation" aria-controls="docSearchResults" />
+                <div class="visually-hidden" id="docSearchStatus" aria-live="polite"></div>
+                <ul class="doc-search-results" id="docSearchResults" hidden></ul>
+            </div>
 
             <!-- Table of Contents -->
             <div class="card doc-card">
@@ -1474,108 +1525,253 @@
     </div>
 </div>
 
+<!-- Back to top: fixed bottom-right, shown after scrolling down (see the script at the bottom) -->
+<button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/site.js"></script>
+
 <script>
-    // Theme: initial state is set by the head script; keep the icon in sync,
-    // persist manual toggles, follow the system theme while no choice is stored
-    (function() {
-        var html = document.documentElement;
-        var toggle = document.getElementById('themeToggle');
-        var icon = toggle ? toggle.querySelector('i') : null;
+    // Documentation search + back-to-top (page-specific, safe to move with the docs pages
+    // when the shared site scripts are extracted later). No dependencies on the blocks above.
+    (function () {
+        // ---- Search over documentation sections and card titles, built from the page DOM ----
+        var input = document.getElementById('docSearchInput');
+        var list = document.getElementById('docSearchResults');
+        var status = document.getElementById('docSearchStatus');
+        var EMPTY_TEXT = 'Nothing found';
+        var FOUND_TEXT = ' found';
+        var MAX_RESULTS = 12;
+        var MIN_QUERY_LENGTH = 2;
+        var index = [];
+        var current = [];
 
-        function storedTheme() {
-            try {
-                var stored = localStorage.getItem('theme');
-                return (stored === 'dark' || stored === 'light') ? stored : null;
-            } catch (e) {
-                return null;
-            }
+        function collapseSpace(text) {
+            return text.replace(/\s+/g, ' ').trim();
         }
 
-        function applyTheme(theme) {
-            html.setAttribute('data-theme', theme);
-            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            if (typeof updateThemeImages === 'function') updateThemeImages();
+        // Card header / accordion link title without the PREMIUM/NEW badges
+        function headerTitle(header) {
+            var clone = header.cloneNode(true);
+            Array.prototype.forEach.call(clone.querySelectorAll('.badge'), function (badge) {
+                badge.parentNode.removeChild(badge);
+            });
+            return collapseSpace(clone.textContent);
         }
 
-        if (toggle) {
-            toggle.addEventListener('click', function() {
-                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (e) { /* storage unavailable */ }
-                applyTheme(next);
+        function buildIndex() {
+            var sections = document.querySelectorAll('section.doc-section');
+            Array.prototype.forEach.call(sections, function (section) {
+                var heading = section.querySelector('h2');
+                var sectionTitle = heading ? collapseSpace(heading.textContent) : section.id;
+                index.push({
+                    kind: 'section',
+                    sectionId: section.id,
+                    sectionTitle: sectionTitle,
+                    title: sectionTitle,
+                    target: section
+                });
+                Array.prototype.forEach.call(section.querySelectorAll('.card-header'), function (header) {
+                    index.push({
+                        kind: 'card',
+                        sectionId: section.id,
+                        sectionTitle: sectionTitle,
+                        title: headerTitle(header),
+                        target: header.parentNode // the .doc-card element (it carries scroll-margin-top)
+                    });
+                });
+                Array.prototype.forEach.call(section.querySelectorAll('h3, h4'), function (h) {
+                    index.push({
+                        kind: 'heading',
+                        sectionId: section.id,
+                        sectionTitle: sectionTitle,
+                        title: collapseSpace(h.textContent),
+                        target: h.parentNode // the card around the heading, same jump behavior
+                    });
+                });
+                // Widget parameter configuration accordion: each link opens a collapsed panel
+                // (#config*) — indexed too, so the panels themselves are searchable
+                Array.prototype.forEach.call(section.querySelectorAll('.widget-type-link'), function (link) {
+                    var panelId = (link.getAttribute('href') || '').slice(1);
+                    var panel = panelId ? document.getElementById(panelId) : null;
+                    if (!panel) return;
+                    index.push({
+                        kind: 'panel',
+                        sectionId: section.id,
+                        sectionTitle: sectionTitle,
+                        title: headerTitle(link),
+                        target: panel
+                    });
+                });
             });
         }
 
-        // While no preference is stored, follow system theme changes;
-        // a manual toggle persists a choice, after which the system is ignored
-        if (window.matchMedia) {
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            var followSystem = function(e) {
-                if (storedTheme()) return;
-                applyTheme(e.matches ? 'dark' : 'light');
+        // Case-insensitive substring match on the entry title and its section title; ё is
+        // normalized to е so both spellings match on the Russian page
+        function norm(text) {
+            return text.toLowerCase().replace(/ё/g, 'е');
+        }
+
+        function findMatches(query) {
+            query = norm(query);
+            var matches = [];
+            for (var i = 0; i < index.length && matches.length < MAX_RESULTS; i++) {
+                var entry = index[i];
+                var title = norm(entry.title);
+                var sectionTitle = norm(entry.sectionTitle);
+                if (title.indexOf(query) !== -1 || sectionTitle.indexOf(query) !== -1) {
+                    matches.push(entry);
+                }
+            }
+            return matches;
+        }
+
+        function resultLink(entry, position) {
+            var link = document.createElement('a');
+            link.href = '#' + entry.sectionId; // real anchor: works by keyboard and without JS
+            link.setAttribute('data-position', String(position));
+            if (entry.kind === 'section') {
+                // The entry is the section itself — show its title as the landing target
+                var label = document.createElement('span');
+                label.className = 'doc-search-target';
+                label.textContent = entry.sectionTitle;
+                link.appendChild(label);
+                return link;
+            }
+            var sectionLabel = document.createElement('span');
+            sectionLabel.className = 'doc-search-section';
+            sectionLabel.textContent = entry.sectionTitle;
+            link.appendChild(sectionLabel);
+            link.appendChild(document.createTextNode(' › '));
+            var targetLabel = document.createElement('span');
+            targetLabel.className = 'doc-search-target';
+            targetLabel.textContent = entry.title;
+            link.appendChild(targetLabel);
+            return link;
+        }
+
+        function render(matches) {
+            list.textContent = '';
+            if (matches.length === 0) {
+                var empty = document.createElement('li');
+                empty.className = 'doc-search-empty';
+                empty.textContent = EMPTY_TEXT;
+                list.appendChild(empty);
+            } else {
+                matches.forEach(function (entry, i) {
+                    var item = document.createElement('li');
+                    item.appendChild(resultLink(entry, i));
+                    list.appendChild(item);
+                });
+            }
+            list.hidden = false;
+            status.textContent = matches.length === 0
+                ? EMPTY_TEXT
+                : matches.length + FOUND_TEXT;
+        }
+
+        function hideResults() {
+            current = [];
+            list.hidden = true;
+            list.textContent = '';
+            status.textContent = '';
+        }
+
+        function onInput() {
+            var query = norm(input.value.trim());
+            if (query.length < MIN_QUERY_LENGTH) {
+                hideResults();
+                return;
+            }
+            current = findMatches(query);
+            render(current);
+        }
+
+        // Collapsed config panels must be expanded before they can be scrolled into view
+        // (scrollIntoView/focus are no-ops on display:none content)
+        function jumpToPanel(entry) {
+            var panel = entry.target;
+            if (!panel) return;
+            var settle = function () {
+                panel.scrollIntoView(); // respects scroll-margin-top
+                panel.setAttribute('tabindex', '-1');
+                panel.focus({ preventScroll: true });
             };
-            if (mq.addEventListener) mq.addEventListener('change', followSystem);
-            else if (mq.addListener) mq.addListener(followSystem);
+            if (panel.classList.contains('show') || !window.bootstrap || !window.bootstrap.Collapse) {
+                settle();
+                return;
+            }
+            var done = false;
+            var finish = function () {
+                if (done) return;
+                done = true;
+                settle();
+            };
+            panel.addEventListener('shown.bs.collapse', finish, { once: true });
+            window.bootstrap.Collapse.getOrCreateInstance(panel).show();
+            setTimeout(finish, 450); // fallback if the transition end event never fires
         }
 
-        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    })();
-
-    document.getElementById('sidebarToggle').addEventListener('click', function(e) {
-        e.stopPropagation();
-        var wrapper = document.getElementById('wrapper');
-        var overlay = document.getElementById('sidebar-overlay');
-        var sidebar = document.getElementById('sidebar-wrapper');
-        if (window.innerWidth <= 768) {
-            sidebar.classList.toggle('show');
-            overlay.classList.toggle('show');
-        } else {
-            wrapper.classList.toggle('toggled');
-        }
-    });
-
-    function closeSidebar() {
-        document.getElementById('sidebar-wrapper').classList.remove('show');
-        document.getElementById('sidebar-overlay').classList.remove('show');
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Locale toggle: page.html <-> page-ru.html, keeping ?app=1, lang= and the hash
-    (function() {
-        var btn = document.getElementById('localeToggle');
-        if (!btn || btn.hidden) return;
-        var path = window.location.pathname;
-        var filename = path.substring(path.lastIndexOf('/') + 1);
-        if (!filename) {
-            filename = 'index.html';
-        }
-        var isRu = filename.endsWith('-ru.html');
-        var target = null;
-        if (isRu) {
-            target = filename.replace(/-ru\.html$/, '.html');
-        } else if (filename.slice(-5) === '.html') {
-            target = filename.replace(/\.html$/, '') + '-ru.html';
-        }
-        if (!target || target === filename) {
-            btn.hidden = true;
-            return;
-        }
-        // Docs pages keep lang= in sync so the head language redirect does not bounce back
-        var search = window.location.search;
-        var targetLang = isRu ? 'en' : 'ru';
-        if (/[?&]lang=/.test(search)) {
-            search = search.replace(/([?&]lang=)[^&]*/, '$1' + targetLang);
-        } else {
-            search = search ? search + '&lang=' + targetLang : '?lang=' + targetLang;
-        }
-        var dir = path.substring(0, path.lastIndexOf('/') + 1);
-        btn.textContent = isRu ? 'EN' : 'RU';
-        btn.addEventListener('click', function() {
-            window.location.href = dir + target + search + window.location.hash;
+        // Cards and panels have no ids of their own: the link points at the section so it works
+        // without JS too, but on click we navigate manually — the default #section jump would
+        // scroll past the card and reset focus to the body
+        list.addEventListener('click', function (e) {
+            var link = e.target.closest ? e.target.closest('a') : null;
+            if (!link) return;
+            var entry = current[Number(link.getAttribute('data-position'))];
+            if (!entry || entry.kind === 'section') return; // the anchor jump is enough
+            e.preventDefault();
+            if (entry.kind === 'panel') {
+                jumpToPanel(entry);
+                return;
+            }
+            if (entry.target) entry.target.scrollIntoView(); // respects scroll-margin-top
+            var header = entry.target.querySelector('.card-header');
+            if (header) {
+                header.setAttribute('tabindex', '-1');
+                header.focus({ preventScroll: true });
+            }
         });
+
+        if (input && list && status) {
+            buildIndex();
+            input.addEventListener('input', onInput);
+        }
+
+        // ---- Back to top: fixed button, appears only after scrolling down ----
+        var backToTop = document.getElementById('backToTop');
+        if (backToTop) {
+            var updateBackToTop = function () {
+                if (window.pageYOffset > 600) {
+                    backToTop.classList.add('is-visible');
+                } else {
+                    backToTop.classList.remove('is-visible');
+                }
+            };
+            // Scrolls to the top at once even under the smooth scrolling that Bootstrap's reboot
+            // sets on :root (a scroll with behavior 'auto' would follow it and animate as well)
+            var scrollToTopAtOnce = function () {
+                var html = document.documentElement;
+                var previous = html.style.scrollBehavior;
+                html.style.scrollBehavior = 'auto';
+                // Chrome scrolls to the very top by the scroll-behavior computed so far, so the new one is asked for first
+                void getComputedStyle(html).scrollBehavior;
+                window.scrollTo(0, 0);
+                html.style.scrollBehavior = previous;
+            };
+            window.addEventListener('scroll', updateBackToTop, { passive: true });
+            updateBackToTop();
+            backToTop.addEventListener('click', function () {
+                // System setting "reduce motion": jump at once instead of animating
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    scrollToTopAtOnce();
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        }
     })();
 </script>
 </body>

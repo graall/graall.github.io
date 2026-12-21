@@ -1,0 +1,96 @@
+/* Shared stylesheet: the rules that were byte-identical on every page using them,
+   extracted from the inline style blocks of the pages. Page-specific and
+   intentionally different rules remain inline. Every page loads this file BEFORE
+   its inline styles, so inline rules keep overriding these at equal specificity. */
+
+/* ---- base (element selectors) ---- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ---- layout / sidebar ---- */
+
+#sidebar-wrapper {
+    width: 260px;
+    min-width: 260px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-heading {
+    padding: 1.25rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.list-group-flush {
+    flex: 1;
+    padding: 0.5rem 0;
+}
+
+/* ---- navbar controls ---- */
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-toggle:hover {
+    background: var(--hover-bg);
+}
+
+.locale-toggle:hover {
+    background: var(--hover-bg);
+}
+
+.sidebar-toggle:hover {
+    background: var(--hover-bg);
+}
+
+/* Off-canvas-only sidebars (offer/terms, data-sidebar-breakpoint="991.98") are pinned open
+   from 992px on, so their drawer toggle is hidden there instead of being a button that
+   cannot change anything. */
+@media (min-width: 992px) {
+    [data-sidebar-breakpoint="991.98"] {
+        display: none;
+    }
+}
+
+/* ---- cards & components ---- */
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.content {
+    flex: 1;
+    padding: 2rem 2.5rem;
+    max-width: 900px;
+}

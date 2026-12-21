@@ -27,6 +27,7 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon_mqtt_dashboard_client.ico" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
     <style>
         :root {
             --primary: #3F5F90;
@@ -37,7 +38,7 @@
             --bg-tertiary: #EFEDF1;
             --text: #1A1C1E;
             --text-secondary: #3F434A;
-            --text-muted: #787B83;
+            --text-muted: #60636C;
             --border: #E0E2EB;
             --sidebar-bg: #EFEDF1;
             --sidebar-text: #3F434A;
@@ -58,7 +59,7 @@
             --bg-tertiary: #1E2022;
             --text: #FCFAFE;
             --text-secondary: #C8CAD4;
-            --text-muted: #80838B;
+            --text-muted: #8E9199;
             --border: #43474E;
             --sidebar-bg: #1E2022;
             --sidebar-text: #C8CAD4;
@@ -70,43 +71,7 @@
             --link: #A7C8FF;
         }
 
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        #sidebar-wrapper {
-            width: 260px;
-            min-width: 260px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            transition: margin-left 0.3s;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .sidebar-heading {
-            padding: 1.25rem 1rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
         .avatar-img { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; }
-
-        .list-group-flush { flex: 1; padding: 0.5rem 0; }
 
         .list-group-item {
             border: none;
@@ -119,7 +84,7 @@
             gap: 0.625rem;
             text-decoration: none;
             transition: background 0.15s, color 0.15s;
-            margin: 0 0.5rem;
+            margin: 0 0.5rem; width: auto;
             border-radius: 6px;
         }
 
@@ -143,8 +108,6 @@
 
         .navbar .navbar-brand { font-size: 1rem; font-weight: 600; color: var(--text); }
 
-        .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
-
         .theme-toggle {
             background: none;
             border: 1px solid var(--border);
@@ -156,8 +119,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-
-        .theme-toggle:hover { background: var(--hover-bg); }
 
         .locale-toggle {
             background: none;
@@ -171,7 +132,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-        .locale-toggle:hover { background: var(--hover-bg); }
 
         .sidebar-toggle {
             background: none;
@@ -184,7 +144,7 @@
             transition: background 0.15s;
         }
 
-        .sidebar-toggle:hover { background: var(--hover-bg); }
+        
 
         @media (max-width: 768px) {
             #sidebar-wrapper {
@@ -245,7 +205,6 @@
         .doc-list a:hover { background: var(--hover-bg); }
         .feature-list { list-style: none; padding: 0; }
         .feature-list li { padding: 0.5rem 0; }
-        .feature-dev { opacity: 0.7; }
         .badge-premium { color: var(--primary); background: transparent; border: 1px solid var(--primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
         .screenshots-grid img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); }
         .screenshots-grid figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.375rem; text-align: center; }
@@ -321,7 +280,7 @@
 </head>
 
 <body>
-<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div id="sidebar-overlay"></div>
 <div class="d-flex" id="wrapper">
     <!-- Sidebar -->
     <div class="border-end" id="sidebar-wrapper">
@@ -368,12 +327,12 @@
         <nav class="navbar">
             <div class="container-fluid d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center gap-2">
-                    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Меню" aria-controls="sidebar-wrapper"><i class="fas fa-bars"></i></button>
                     <span class="navbar-brand d-none d-sm-inline">MQTT Dashboard Client</span>
                 </div>
                 <div class="nav-controls">
-                    <button class="locale-toggle" id="localeToggle">EN</button>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"><i class="fas fa-moon"></i></button>
+                    <button class="locale-toggle" id="localeToggle" aria-label="EN — переключить на английский">EN</button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему"><i class="fas fa-moon"></i></button>
                 </div>
             </div>
         </nav>
@@ -693,101 +652,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Sidebar toggle
-    document.getElementById('sidebarToggle').addEventListener('click', function() {
-        document.getElementById('sidebar-wrapper').classList.toggle('show');
-        document.getElementById('sidebar-overlay').classList.toggle('show');
-    });
-
-    function closeSidebar() {
-        document.getElementById('sidebar-wrapper').classList.remove('show');
-        document.getElementById('sidebar-overlay').classList.remove('show');
-    }
-
-    // Theme: initial state is set by the head script; keep the icon in sync,
-    // persist manual toggles, follow the system theme while no choice is stored
-    (function() {
-        var html = document.documentElement;
-        var toggle = document.getElementById('themeToggle');
-        var icon = toggle ? toggle.querySelector('i') : null;
-
-        function storedTheme() {
-            try {
-                var stored = localStorage.getItem('theme');
-                return (stored === 'dark' || stored === 'light') ? stored : null;
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function applyTheme(theme) {
-            html.setAttribute('data-theme', theme);
-            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            if (typeof updateThemeImages === 'function') updateThemeImages();
-        }
-
-        if (toggle) {
-            toggle.addEventListener('click', function() {
-                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (e) { /* storage unavailable */ }
-                applyTheme(next);
-            });
-        }
-
-        // While no preference is stored, follow system theme changes;
-        // a manual toggle persists a choice, after which the system is ignored
-        if (window.matchMedia) {
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            var followSystem = function(e) {
-                if (storedTheme()) return;
-                applyTheme(e.matches ? 'dark' : 'light');
-            };
-            if (mq.addEventListener) mq.addEventListener('change', followSystem);
-            else if (mq.addListener) mq.addListener(followSystem);
-        }
-
-        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    })();
-
-    // Locale toggle: page.html <-> page-ru.html, keeping ?app=1, lang= and the hash
-    (function() {
-        var btn = document.getElementById('localeToggle');
-        if (!btn || btn.hidden) return;
-        var path = window.location.pathname;
-        var filename = path.substring(path.lastIndexOf('/') + 1);
-        if (!filename) {
-            filename = 'index.html';
-        }
-        var isRu = filename.endsWith('-ru.html');
-        var target = null;
-        if (isRu) {
-            target = filename.replace(/-ru\.html$/, '.html');
-        } else if (filename.slice(-5) === '.html') {
-            target = filename.replace(/\.html$/, '') + '-ru.html';
-        }
-        if (!target || target === filename) {
-            btn.hidden = true;
-            return;
-        }
-        // Docs pages keep lang= in sync so the head language redirect does not bounce back
-        var search = window.location.search;
-        var targetLang = isRu ? 'en' : 'ru';
-        if (/[?&]lang=/.test(search)) {
-            search = search.replace(/([?&]lang=)[^&]*/, '$1' + targetLang);
-        } else {
-            search = search ? search + '&lang=' + targetLang : '?lang=' + targetLang;
-        }
-        var dir = path.substring(0, path.lastIndexOf('/') + 1);
-        btn.textContent = isRu ? 'EN' : 'RU';
-        btn.addEventListener('click', function() {
-            window.location.href = dir + target + search + window.location.hash;
-        });
-    })();
-</script>
+<script src="../../assets/site.js"></script>
 </body>
 </html>

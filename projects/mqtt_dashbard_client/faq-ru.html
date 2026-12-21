@@ -23,6 +23,7 @@
     <link rel="icon" type="image/x-icon" href="assets/favicon_mqtt_dashboard_client.ico" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/site.css">
     <style>
         :root {
             --primary: #3F5F90;
@@ -33,7 +34,7 @@
             --bg-tertiary: #EFEDF1;
             --text: #1A1C1E;
             --text-secondary: #3F434A;
-            --text-muted: #787B83;
+            --text-muted: #60636C;
             --border: #E0E2EB;
             --sidebar-bg: #EFEDF1;
             --sidebar-text: #3F434A;
@@ -56,7 +57,7 @@
             --bg-tertiary: #1E2022;
             --text: #FCFAFE;
             --text-secondary: #C8CAD4;
-            --text-muted: #80838B;
+            --text-muted: #8E9199;
             --border: #43474E;
             --sidebar-bg: #1E2022;
             --sidebar-text: #C8CAD4;
@@ -69,48 +70,13 @@
             --hover-bg: #292A2D;
             --link: #A7C8FF;
         }
-
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-        }
+        [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
 
         #wrapper { display: flex; min-height: 100vh; }
-
-        #sidebar-wrapper {
-            width: 260px;
-            min-width: 260px;
-            background: var(--sidebar-bg);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            transition: margin-left 0.3s;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-        }
-
-        .sidebar-heading {
-            padding: 1.25rem 1rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
 
         .sidebar-heading .avatar-img {
             width: 36px; height: 36px; object-fit: cover; border-radius: 50%;
         }
-
-        .list-group-flush { flex: 1; padding: 0.5rem 0; }
 
         .list-group-item {
             border: none;
@@ -124,7 +90,7 @@
             text-decoration: none;
             transition: background 0.15s, color 0.15s;
             border-radius: 0;
-            margin: 0 0.5rem;
+            margin: 0 0.5rem; width: auto;
             border-radius: 6px;
         }
 
@@ -152,8 +118,6 @@
 
         .navbar .navbar-brand { font-size: 1rem; font-weight: 600; color: var(--text); }
 
-        .nav-controls { display: flex; align-items: center; gap: 0.5rem; }
-
         .theme-toggle {
             background: none;
             border: 1px solid var(--border);
@@ -165,8 +129,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-
-        .theme-toggle:hover { background: var(--hover-bg); }
 
         .locale-toggle {
             background: none;
@@ -180,7 +142,6 @@
             line-height: 1;
             transition: background 0.15s, border-color 0.15s;
         }
-        .locale-toggle:hover { background: var(--hover-bg); }
 
         .sidebar-toggle {
             background: none;
@@ -192,8 +153,6 @@
             border-radius: 6px;
             transition: background 0.15s;
         }
-
-        .sidebar-toggle:hover { background: var(--hover-bg); }
 
         .container-content {
             max-width: 820px;
@@ -254,6 +213,28 @@
         }
 
         .faq-question:hover { background: var(--hover-bg); }
+
+        /* .faq-question — теперь <button> (доступный переключатель): сбрасываем стили кнопки
+           браузера, чтобы вид остался прежним. Правило выше уже задаёт padding, размер и жирность
+           шрифта и display:flex — эти свойства здесь не трогаем. */
+        button.faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: inherit;
+            text-align: left;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        button.faq-question:focus,
+        button.faq-question:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+        /* Открытое состояние управляется aria-expanded на кнопке (без inline-стилей): ответ
+           показывается, а «шеврон» поворачивается за счёт существующего transition .faq-icon.
+           Правила с :focus дублируют :focus-visible для старых WebView без поддержки. */
+        button.faq-question + .faq-answer { display: none; }
+        button.faq-question[aria-expanded="true"] + .faq-answer { display: block; }
+        button.faq-question[aria-expanded="true"] .faq-icon { transform: rotate(90deg); }
 
         .faq-icon { color: var(--primary); font-size: 0.8rem; transition: transform 0.2s; flex-shrink: 0; }
 
@@ -346,7 +327,6 @@
                 height: 100vh;
             }
             #sidebar-wrapper.show { margin-left: 0; }
-            #wrapper.toggled #sidebar-wrapper { margin-left: 0; }
             #sidebar-overlay {
                 display: none;
                 position: fixed;
@@ -392,7 +372,7 @@
 </head>
 
 <body>
-<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div id="sidebar-overlay"></div>
 <div class="d-flex" id="wrapper">
     <!-- Sidebar -->
     <div class="border-end" id="sidebar-wrapper">
@@ -439,12 +419,12 @@
         <nav class="navbar">
             <div class="container-fluid d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center gap-2">
-                    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Меню" aria-controls="sidebar-wrapper"><i class="fas fa-bars"></i></button>
                     <span class="navbar-brand d-none d-sm-inline">Часто задаваемые вопросы</span>
                 </div>
                 <div class="nav-controls">
-                    <button class="locale-toggle" id="localeToggle">EN</button>
-                    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                    <button class="locale-toggle" id="localeToggle" aria-label="EN — переключить на английский">EN</button>
+                    <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
                         <i class="fas fa-moon"></i>
                     </button>
                 </div>
@@ -465,11 +445,11 @@
             <h2 class="section-title">Оплата подписки через RuStore</h2>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a1">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     У меня появилось два приложения после обновления. В чём разница?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a1">
                     <p>Существуют <strong>две независимые версии</strong> приложения:</p>
                     <ul>
                         <li>Для <strong>Google Play Market</strong></li>
@@ -480,11 +460,11 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a2">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Я повторно оплатил подписку, хотя у меня уже была активная. Что делать?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a2">
                     <p>Проверьте, в какой версии приложения была оформлена первая подписка. Если у вас установлены обе версии (из Google Play и RuStore), то подписки между ними независимы, и повторная оплата могла быть оформлена уже для другой версии.</p>
                     <p>Если повторный платёж произошёл в одной и той же версии — <strong>технически это не должно быть доступно</strong> для авторизованного пользователя в RuStore. Однако если это произошло:</p>
                     <ol>
@@ -497,11 +477,11 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a3">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Оплата прошла, но премиум-функции не появились. Что делать?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a3">
                     <p>Проверьте следующее:</p>
                     <ol>
                         <li><strong>Версия приложения:</strong> убедитесь, что вы используете версию, установленную именно из RuStore, а не из Google Play</li>
@@ -514,32 +494,32 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a4">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Как отменить подписку, купленную в RuStore?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a4">
                     <p>Вы можете отменить подписку в приложении RuStore в разделе управления подписками. Чек с идентификатором покупки приходит на почту — сохраните его.</p>
                     <p>Если произошло ошибочное списание, обратитесь в поддержку, приложив чек об оплате.</p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a5">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Я оплатил подписку, но чек не пришёл на почту
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a5">
                     <p>Проверьте папку «Спам» в вашем почтовом ящике. Если чека нет, проверьте список покупок в приложении RuStore — там отображаются все активные подписки. Вы также можете найти идентификатор покупки в истории заказов RuStore.</p>
                 </div>
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a6">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Как узнать, из какого магазина у меня установлено приложение?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a6">
                     <p>Можно посмотреть это в настройках приложения, раздел «О приложении». Там, помимо указания номера версии, указано еще и название стора.</p>
                 </div>
             </div>
@@ -547,11 +527,11 @@
             <h2 class="section-title">Функции приложения</h2>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a7">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Как перенести настройки на новое устройство?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a7">
                     <p>Есть два способа:</p>
                     <ul>
                         <li><strong>Резервная копия (файл):</strong> Настройки → <strong>Резервное копирование конфигурации</strong> — создайте файл, перенесите его на новое устройство и используйте <strong>Восстановление конфигурации</strong>. Подходит для переноса на конкретное устройство.</li>
@@ -562,11 +542,11 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a8">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Можно ли добавить несколько адресов для одного брокера?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a8">
                     <p>Да. В редакторе брокера нажмите <strong>Добавить адрес подключения</strong>, чтобы добавить запасной адрес. Если основной адрес недоступен, приложение автоматически подключится к следующему.</p>
                     <p>Подробнее — в разделе <a href="docs-ru.html#endpoints">Адреса подключения брокера</a> документации.</p>
                 </div>
@@ -575,11 +555,11 @@
             <h2 class="section-title">Код активации</h2>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a9">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     У меня есть код активации. Куда его ввести?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a9">
                     <p>Код вводится на экране <strong>Premium</strong>: под списком возможностей есть кнопка <strong>Ввести код активации</strong>. Туда же ведёт пункт Premium в настройках приложения.</p>
                     <p>В коде 12 символов, он выглядит так: <strong>XXXX-XXXX-XXXX</strong>. Дефисы можно не набирать — поле расставит их само. Регистр букв не важен.</p>
                     <p>Коды активации работают в версии приложения из Google Play. В версии из RuStore поля для кода нет: там Premium включается подпиской.</p>
@@ -587,11 +567,11 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a10">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Код не принимается. Что означают сообщения под полем?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a10">
                     <ul>
                         <li><strong>Код не найден</strong> — в коде опечатка или он введён не полностью.</li>
                         <li><strong>Код уже активирован на трёх устройствах</strong> — один код работает не больше чем на трёх устройствах. Если устройство сменилось, напишите в поддержку, чтобы освободить старое.</li>
@@ -604,11 +584,11 @@
             </div>
 
             <div class="faq-item">
-                <div class="faq-question" onclick="toggleFaq(this)">
+                <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a11">
                     <i class="fas fa-chevron-right faq-icon"></i>
                     Чем код активации отличается от подписки?
-                </div>
-                <div class="faq-answer" style="display: none;">
+                </button>
+                <div class="faq-answer" id="faq-a11">
                     <p>Код включает Premium на срок, который указывается при активации. Автопродления у него нет, отменять нечего — на экране Premium показано «Premium по коду до …».</p>
                     <p>Срок отсчитывается от первой активации и общий для всех устройств этого кода.</p>
                     <p>Если Premium оплачен и подпиской, и кодом, действует подписка — она важнее.</p>
@@ -632,128 +612,34 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../assets/site.js"></script>
 <script>
-    // Theme: initial state is set by the head script; keep the icon in sync,
-    // persist manual toggles, follow the system theme while no choice is stored
-    (function() {
-        var html = document.documentElement;
-        var toggle = document.getElementById('themeToggle');
-        var icon = toggle ? toggle.querySelector('i') : null;
-
-        function storedTheme() {
-            try {
-                var stored = localStorage.getItem('theme');
-                return (stored === 'dark' || stored === 'light') ? stored : null;
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function applyTheme(theme) {
-            html.setAttribute('data-theme', theme);
-            if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
-            if (typeof updateThemeImages === 'function') updateThemeImages();
-        }
-
-        if (toggle) {
-            toggle.addEventListener('click', function() {
-                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                try {
-                    localStorage.setItem('theme', next);
-                } catch (e) { /* storage unavailable */ }
-                applyTheme(next);
-            });
-        }
-
-        // While no preference is stored, follow system theme changes;
-        // a manual toggle persists a choice, after which the system is ignored
-        if (window.matchMedia) {
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
-            var followSystem = function(e) {
-                if (storedTheme()) return;
-                applyTheme(e.matches ? 'dark' : 'light');
-            };
-            if (mq.addEventListener) mq.addEventListener('change', followSystem);
-            else if (mq.addListener) mq.addListener(followSystem);
-        }
-
-        applyTheme(html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-    })();
-
-    document.getElementById('sidebarToggle').addEventListener('click', function(e) {
-        e.stopPropagation();
-        var wrapper = document.getElementById('wrapper');
-        var overlay = document.getElementById('sidebar-overlay');
-        var sidebar = document.getElementById('sidebar-wrapper');
-        if (window.innerWidth <= 768) {
-            sidebar.classList.toggle('show');
-            overlay.classList.toggle('show');
-        } else {
-            wrapper.classList.toggle('toggled');
-        }
-    });
-
-    function closeSidebar() {
-        document.getElementById('sidebar-wrapper').classList.remove('show');
-        document.getElementById('sidebar-overlay').classList.remove('show');
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
     // App mode: the documentation hides its navigation under the same flag, the query goes before the hash
     if (document.documentElement.classList.contains('in-app')) {
-        document.querySelectorAll('.faq-answer a[href*=".html#"]').forEach(function(a) {
+        Array.prototype.forEach.call(document.querySelectorAll('.faq-answer a[href*=".html#"]'), function(a) {
             var parts = a.getAttribute('href').split('#');
             a.setAttribute('href', parts[0] + '?app=1#' + parts.slice(1).join('#'));
         });
     }
 
-    // Locale toggle: page.html <-> page-ru.html, keeping ?app=1, lang= and the hash
-    (function() {
-        var btn = document.getElementById('localeToggle');
-        if (!btn || btn.hidden) return;
-        var path = window.location.pathname;
-        var filename = path.substring(path.lastIndexOf('/') + 1);
-        if (!filename) {
-            filename = 'index.html';
-        }
-        var isRu = filename.endsWith('-ru.html');
-        var target = null;
-        if (isRu) {
-            target = filename.replace(/-ru\.html$/, '.html');
-        } else if (filename.slice(-5) === '.html') {
-            target = filename.replace(/\.html$/, '') + '-ru.html';
-        }
-        if (!target || target === filename) {
-            btn.hidden = true;
-            return;
-        }
-        // Docs pages keep lang= in sync so the head language redirect does not bounce back
-        var search = window.location.search;
-        var targetLang = isRu ? 'en' : 'ru';
-        if (/[?&]lang=/.test(search)) {
-            search = search.replace(/([?&]lang=)[^&]*/, '$1' + targetLang);
-        } else {
-            search = search ? search + '&lang=' + targetLang : '?lang=' + targetLang;
-        }
-        var dir = path.substring(0, path.lastIndexOf('/') + 1);
-        btn.textContent = isRu ? 'EN' : 'RU';
-        btn.addEventListener('click', function() {
-            window.location.href = dir + target + search + window.location.hash;
-        });
-    })();
-
+    // Каждый вопрос — <button>, состояние которого описывает aria-expanded; ответ остаётся
+    // соседним элементом, поэтому логика по sibling (и переписыватель ссылок в ?app=1) работает
     function toggleFaq(el) {
-        var answer = el.nextElementSibling;
-        var icon = el.querySelector('.fa-chevron-right');
-        if (answer.style.display === 'none') {
-            answer.style.display = 'block';
-            icon.style.transform = 'rotate(90deg)';
-        } else {
-            answer.style.display = 'none';
-            icon.style.transform = 'rotate(0deg)';
-        }
+        // Видимость ответа и поворот «шеврона» следует за aria-expanded через CSS
+        var expanded = el.getAttribute('aria-expanded') === 'true';
+        el.setAttribute('aria-expanded', expanded ? 'false' : 'true');
     }
+</script>
+
+<script>
+    // Доступные переключатели FAQ: каждый вопрос теперь <button> без атрибутов onclick;
+    // слушатели ниже сохраняют работу toggleFaq() как раньше.
+    // <button> сам даёт активацию по Enter/Space и фокус с клавиатуры.
+    Array.prototype.forEach.call(document.querySelectorAll('.faq-question'), function (btn) {
+        btn.addEventListener('click', function () {
+            toggleFaq(btn);
+        });
+    });
 </script>
 </body>
 </html>
