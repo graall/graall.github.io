@@ -952,8 +952,16 @@
 
             <!-- 8. Scripts -->
             <section class="doc-section" id="scripts">
-                <h2><i class="fas fa-script text-success me-2"></i>8. Scripts and Automation <span class="badge badge-premium">PREMIUM</span></h2>
+                <h2><i class="fas fa-script text-success me-2"></i>8. Scripts and Automation</h2>
                 <p>Scripts allow you to automate actions: send messages based on conditions, execute scenarios on app start, and more.</p>
+
+                <div class="card doc-card">
+                    <div class="card-header"><i class="fas fa-info-circle me-2"></i>Free and Premium</div>
+                    <div class="card-body">
+                        <p><strong>Free:</strong> a script with <strong>one condition</strong> on a widget parameter and the actions <em>Send Message</em>, <em>Blink Widget</em> or <em>Push notification</em>. Scenes are free.</p>
+                        <p class="mb-0"><strong>Premium:</strong> several conditions in one script (Logical Block), the <em>App Start</em> and <em>By Schedule</em> triggers, the <em>Play sound</em> action, and the hold and reset threshold of a condition. They are marked <span class="badge badge-premium">PREMIUM</span> below.</p>
+                    </div>
+                </div>
 
                 <div class="card doc-card">
                     <div class="card-header"><i class="fas fa-plus-circle me-2"></i>Creating a Script</div>
@@ -964,9 +972,9 @@
                             <li>Configure the <strong>triggers</strong>:
                                 <ul>
                                     <li><strong>Widget</strong> — fires on the value of a selected widget parameter: equals, not equals, greater than, less than, and for text — "contains" (case-insensitive). The topic comes from that parameter's own settings</li>
-                                    <li><strong>By Schedule</strong> — runs at the chosen time on the chosen days of the week; works outside the app via the system alarm</li>
-                                    <li><strong>App Start</strong> — runs when the application starts or returns to the screen</li>
-                                    <li><strong>Logical Block</strong> — combines several conditions</li>
+                                    <li><strong>By Schedule</strong> <span class="badge badge-premium">PREMIUM</span> — runs at the chosen time on the chosen days of the week; works outside the app via the system alarm</li>
+                                    <li><strong>App Start</strong> <span class="badge badge-premium">PREMIUM</span> — runs when the application starts or returns to the screen</li>
+                                    <li><strong>Logical Block</strong> <span class="badge badge-premium">PREMIUM</span> — combines several conditions</li>
                                 </ul>
                             </li>
                             <li>A <strong>Logical Block</strong> supports the operators <strong>AND</strong>, <strong>OR</strong>, <strong>NOT ANY</strong> and <strong>NOT ALL</strong>; blocks can be nested</li>
@@ -1002,7 +1010,7 @@
                 </div>
 
                 <div class="card doc-card">
-                    <div class="card-header"><i class="fas fa-clock me-2"></i>"By Schedule" Condition <span class="badge bg-success ms-1">NEW</span></div>
+                    <div class="card-header"><i class="fas fa-clock me-2"></i>"By Schedule" Condition <span class="badge badge-premium ms-2">PREMIUM</span> <span class="badge bg-success ms-1">NEW</span></div>
                     <div class="card-body">
                         <p>A third trigger type: the script runs at the chosen time on the chosen days of the week &mdash; "every day at 8:00", "weekdays only at 18:30". It works outside the app: the time raises the system alarm, so the script fires even when the app is closed.</p>
                         <p>The schedule is visible on the condition card: "Mon, Wed at 08:00". "Never" disables firing without deleting the condition.</p>
