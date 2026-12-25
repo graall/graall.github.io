@@ -416,14 +416,15 @@
             <!-- Content -->
             <div class="container-fluid py-4 px-4 px-lg-5">
                 <!-- Header -->
-                <a id="v1-25-0" class="release-anchor"></a>
+                <a id="v1-25-1" class="release-anchor"></a>
                 <div class="row mb-4">
                     <div class="col-12">
-                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Release Notes — Version 1.25.0</h1>
+                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Release Notes — Version 1.25.1</h1>
                         <p class="lead">What's new in MQTT Dashboard Client</p>
                         <div class="release-version-list">
                             <span class="release-version-list-label" id="release-version-list-label">Versions:</span>
                             <ul class="release-version-chips" aria-labelledby="release-version-list-label">
+                            <li><a class="version-chip" href="#v1-25-1">1.25.1</a></li>
                             <li><a class="version-chip" href="#v1-25-0">1.25.0</a></li>
                             <li><a class="version-chip" href="#v1-24-3">1.24.3</a></li>
                             <li><a class="version-chip" href="#v1-24-2">1.24.2</a></li>
@@ -451,6 +452,59 @@
                             </ul>
                     </div>
                 </div>
+
+                <!-- === NEW FEATURES 1.25.1 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-star text-warning me-2"></i>New Features
+                </h2>
+
+                <!-- Group chips sorting -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <h3 class="h4 mb-3">Sorting of group chips</h3>
+                        <p class="mb-3">Group chips on the home screen can be sorted separately from the group list.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>What's new:</h5>
+                                <ul>
+                                    <li>The dialog offers five options: “By Count” and “By Name”, each in both directions, and “Manual”</li>
+                                    <li>The chosen order is saved; after an app update the chip order stays the same, because the setting starts from the current group sort</li>
+                                    <li>In the list view groups are sorted as before, by the sort shared with the Groups screen</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Where to set it:</h5>
+                                <p class="mb-0">Home screen → long tap on a group chip → “Sort chips”.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === FIXES &amp; IMPROVEMENTS 1.25.1 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-wrench text-info me-2"></i>Fixes &amp; Improvements
+                </h2>
+
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <p class="mb-3">The version also includes stability and interface fixes and improvements.</p>
+                        <ul class="mb-0">
+                            <li>Scripts: choosing another group enables “Save”; the save prompt on exit appears only when something really changed</li>
+                            <li>The “Send Message” action: the “Send When Connection Returns” checkbox no longer leaves the “Done” button disabled — it now follows the form</li>
+                            <li>Bottom sheets (chart view settings, history export): a hard fling at the end of the list no longer makes the sheet jump; the sheet closes again with a swipe down on its content</li>
+                            <li>Config export: the app no longer crashes when the password field holds only spaces</li>
+                            <li>Privacy: the app log (broker names, topics, widget and script names, values) no longer reaches crash reports, and names and sent values were removed from the app's error messages; analytics no longer receives topics or widget and script names</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- === PREVIOUS VERSION 1.25.0 === -->
+                <details class="release-version" id="v1-25-0" open>
+                    <summary class="release-version-summary">
+                        <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.25.0</h2>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === NEW FEATURES 1.25.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1338,6 +1392,10 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
+                <hr class="my-5">
+
                 <!-- === PREVIOUS VERSION 1.24.3 === -->
                 <details class="release-version" id="v1-24-3" open>
                     <summary class="release-version-summary">
@@ -1366,7 +1424,7 @@
                 <hr class="my-5">
 
                 <!-- === PREVIOUS VERSION 1.24.2 === -->
-                <details class="release-version" id="v1-24-2" open>
+                <details class="release-version" id="v1-24-2">
                     <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Previous Version 1.24.2</h2>
                         <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>

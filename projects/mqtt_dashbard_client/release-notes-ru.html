@@ -417,14 +417,15 @@
             <!-- Content -->
             <div class="container-fluid py-4 px-4 px-lg-5">
                 <!-- Header -->
-                <a id="v1-25-0" class="release-anchor"></a>
+                <a id="v1-25-1" class="release-anchor"></a>
                 <div class="row mb-4">
                     <div class="col-12">
-                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Что нового в версии 1.25.0</h1>
+                        <h1 class="fw-bold mb-2"><i class="fas fa-star text-warning me-2"></i>Что нового в версии 1.25.1</h1>
                         <p class="lead">Примечания к обновлению MQTT Dashboard Client</p>
                         <div class="release-version-list">
                             <span class="release-version-list-label" id="release-version-list-label">Версии:</span>
                             <ul class="release-version-chips" aria-labelledby="release-version-list-label">
+                            <li><a class="version-chip" href="#v1-25-1">1.25.1</a></li>
                             <li><a class="version-chip" href="#v1-25-0">1.25.0</a></li>
                             <li><a class="version-chip" href="#v1-24-3">1.24.3</a></li>
                             <li><a class="version-chip" href="#v1-24-2">1.24.2</a></li>
@@ -452,6 +453,59 @@
                             </ul>
                     </div>
                 </div>
+
+                <!-- === НОВЫЕ ФУНКЦИИ 1.25.1 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-star text-warning me-2"></i>Новые функции
+                </h2>
+
+                <!-- Сортировка чипов групп -->
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <h3 class="h4 mb-3">Сортировка чипов групп</h3>
+                        <p class="mb-3">Чипы групп на главном экране можно отсортировать отдельно от списка групп.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-check-circle text-success me-1"></i>Что нового:</h5>
+                                <ul>
+                                    <li>В диалоге пять вариантов: «По количеству» и «По имени» — каждый в оба направления — и «Вручную»</li>
+                                    <li>Выбранный порядок сохраняется; после обновления приложения порядок чипов не меняется, потому что настройка стартует от текущей сортировки групп</li>
+                                    <li>В виде списка группы сортируются по-прежнему — общей сортировкой, как на экране групп</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5><i class="fas fa-lightbulb text-warning me-1"></i>Где настроить:</h5>
+                                <p class="mb-0">Главный экран → долгое нажатие на чип группы → «Сортировка чипов».</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === ИСПРАВЛЕНИЯ И УЛУЧШЕНИЯ 1.25.1 === -->
+                <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
+                    <i class="fas fa-wrench text-info me-2"></i>Исправления и улучшения
+                </h2>
+
+                <div class="card feature-card mb-4">
+                    <div class="card-body">
+                        <p class="mb-3">Версия также включает исправления и улучшения стабильности и интерфейса.</p>
+                        <ul class="mb-0">
+                            <li>Сценарии: выбор другой группы включает «Сохранить»; вопрос о сохранении при выходе появляется, только когда что-то действительно изменилось</li>
+                            <li>Действие «Отправить сообщение»: галочка «Отправить при появлении связи» больше не оставляет кнопку «Готово» выключенной — она обновляется вместе с формой</li>
+                            <li>Нижние листы (настройки вида графика, выгрузка истории): сильная прокрутка до конца списка больше не заставляет лист прыгать; лист снова закрывается проведением вниз по его содержимому</li>
+                            <li>Экспорт конфигурации: приложение больше не падает, если в поле пароля введены только пробелы</li>
+                            <li>Приватность: в отчёты о сбоях больше не уходит журнал приложения (имена брокеров, топики, имена виджетов и сценариев, значения), а из сообщений об ошибках приложения убраны имена и отправленные значения; аналитика больше не получает топики и имена виджетов и сценариев</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- === ПРЕДЫДУЩАЯ ВЕРСИЯ 1.25.0 === -->
+                <details class="release-version" id="v1-25-0" open>
+                    <summary class="release-version-summary">
+                        <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Предыдущая версия 1.25.0</h2>
+                        <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="release-version-body">
 
                 <!-- === НОВЫЕ ФУНКЦИИ 1.25.0 === -->
                 <h2 class="fw-bold mb-3 mt-4 pb-2 border-bottom">
@@ -1339,6 +1393,10 @@
                     </div>
                 </div>
 
+                    </div>
+                </details>
+                <hr class="my-5">
+
                 <!-- === ПРЕДЫДУЩАЯ ВЕРСИЯ 1.24.3 === -->
                 <details class="release-version" id="v1-24-3" open>
                     <summary class="release-version-summary">
@@ -1367,7 +1425,7 @@
                 <hr class="my-5">
 
                 <!-- === ПРЕДЫДУЩАЯ ВЕРСИЯ 1.24.2 === -->
-                <details class="release-version" id="v1-24-2" open>
+                <details class="release-version" id="v1-24-2">
                     <summary class="release-version-summary">
                         <h2 class="fw-bold mb-0"><i class="fas fa-history text-secondary me-2"></i>Предыдущая версия 1.24.2</h2>
                         <i class="fas fa-chevron-down release-chevron" aria-hidden="true"></i>
