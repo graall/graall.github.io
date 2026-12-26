@@ -3409,3 +3409,14 @@ smartadserver.com, 4456, RESELLER
 programmaticx.ai, 102002, RESELLER, b42d42eb28400efa
 smartadserver.com, 5451, RESELLER, 060d053dcf45cbf3
 pubnative.net, 1016862, RESELLER, d641df8625486a7b
+# app-ads.txt yandex 26/12/2026
+ushareit.com, lc7dc692567a127a57, RESELLER
+media.net, 8cu9b72o6, RESELLER
+media.net, 8cu132ud6, RESELLER
+media.net, 8cu12aq1y, RESELLER
+themediagrid.com, ws2d8n, RESELLER, 35d5010d7789b49d
+media.net, 8cu5l226o, RESELLER
+sharethrough.com, bxzzb1br, RESELLER, d53b998a7bd4ecd2
+sharethrough.com, ibazay96, RESELLER, d53b998a7bd4ecd2
+sharethrough.com, bc6d1whs, RESELLER, d53b998a7bd4ecd2
+sharethrough.com, r9b1mg7e, RESELLER, d53b998a7bd4ecd2
