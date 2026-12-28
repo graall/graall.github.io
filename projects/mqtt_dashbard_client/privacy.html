@@ -255,7 +255,7 @@
             <h2>Privacy Policy</h2>
 
             <div class="meta">
-                <strong>Last Updated:</strong> December 19, 2026 | <strong>Document Version:</strong> 1.3
+                <strong>Last Updated:</strong> December 28, 2026 | <strong>Document Version:</strong> 1.4
             </div>
 
             <div class="notice small mb-4">
@@ -304,6 +304,8 @@
             </ul>
             <p>Collection of analytics and crash information starts only after the User gives consent in the Application and stops when the consent is withdrawn.</p>
             <p>The exchange of data with the Code activation server is not analytics, does not depend on the analytics consent and is carried out while the Code is active, since it is necessary for the performance of the contract. This data is not used for analytics.</p>
+            <p>The parameters of the events that the Application sends to analytics services contain only the name of a screen or the type of an action, numeric identifiers of records inside the Application, technical states (broker connection status, MQTT version, a code or description of a technical error of the store or the advertising network), identifiers and prices of subscriptions and purchases, and the values of certain Application settings (interface language, home screen view, reconnection setting). Broker addresses, logins and passwords, topic names, the names of widgets, groups, scripts and scenes, as well as the contents of sent and received messages are not included in analytics events. In Application versions released before 1.25.1, the names of widgets and scripts and publication topics got into analytics events.</p>
+            <p>A crash report in Firebase Crashlytics contains the stack trace and the error text, the device model and version, the Application version and the state of the device at the time of the crash. The Application's operation log is not sent in the report, so the contents of messages, topic names, logins and passwords, and the names of widgets, scripts and scenes get into the report only as part of the text of a technical error: it may contain a broker address (network connection errors) or a fragment of the text that the Application was processing at the time of the crash, if a library includes it in the error message.</p>
             <p><strong>3.4. Data for advertising networks:</strong></p>
             <ul>
                 <li>Advertising identifier (GAID for Android)</li>
@@ -313,7 +315,7 @@
             </ul>
             <p>In the Google Play version of the Application, the advertising SDK (Yandex Advertising with its mediation partners, including Google AdMob) is initialized at every launch of the Application regardless of the presence of a Code. While a Code is active, ads are not shown in the Application, but the SDK may receive technical device data (including the IP address and the advertising identifier) in accordance with the policies of these advertising networks.</p>
             <p><strong>3.5. Data the User sends to their own MQTT broker:</strong></p>
-            <p>Broker addresses, credentials for connecting to them, messages and dashboard settings are stored on the User's device and are sent only to the brokers specified by the User.</p>
+            <p>Broker addresses, credentials for connecting to them (including TLS certificates and keys), messages and dashboard settings are stored on the User's device and are sent to the brokers specified by the User. Outside the device, this data is transferred as part of the backups and the settings transfer described in paragraph 3.6.</p>
             <p>When the "Phone as a device" feature is enabled, the Application sends to the broker chosen by the User only the device state data selected by the User:</p>
             <ul>
                 <li>Battery level and state</li>
@@ -326,6 +328,12 @@
                 <li>Device model and manufacturer, its name and an identifier created by the Application</li>
             </ul>
             <p>The Operator does not receive or store this data. Its storage and processing are determined by the owner of the broker.</p>
+            <p><strong>3.6. Backups and settings transfer:</strong></p>
+            <ul>
+                <li><strong>Android system backup.</strong> The operating system may include the Application's data in the device backup and in the data transfer when changing the device; the Application does not disable this mechanism. The backup includes the Application's data in the form in which it is stored on the device: broker addresses, logins and passwords, TLS certificates and keys, dashboard settings, scripts and scenes, the history of parameter values, Application settings and the subscription or Code details saved in the Application. The backup is created and stored not by the Operator but by the device's operating system or its manufacturer (on devices with Google services, by the Google backup service); the protection of the backup is determined by that service. The User can disable backup in the Android settings.</li>
+                <li><strong>A backup created in the Application</strong> — manually or automatically on a schedule to a folder chosen by the User. The archive is not encrypted and contains the same data, including logins, passwords, TLS certificates and keys; the Application includes the history of parameter values only if the User enabled it when creating the backup. The storage location of the archive is chosen by the User; when it is saved to a cloud storage, the data is processed by that storage's service.</li>
+                <li><strong>Settings transfer over MQTT.</strong> On the User's command, the Application publishes the settings to a topic on the broker chosen by the User. Without a password, the settings are transferred in a compressed but not encrypted form; broker logins and passwords are included in the transfer only together with an encryption password, if the User enabled the corresponding option. Everyone who has access to this topic on the broker has access to the transferred settings.</li>
+            </ul>
 
             <h3>4. Purposes of Collection and Processing of Personal Data</h3>
             <p>Personal data is processed for the following purposes:</p>
@@ -359,7 +367,9 @@
                 <li><strong>Firebase Cloud Messaging and Firebase Remote Config (Google LLC)</strong> — for delivering notifications and Application settings</li>
                 <li><strong>Yandex AppMetrica (Yandex LLC)</strong> — for analyzing Application usage</li>
                 <li><strong>OpenFreeMap</strong> — for loading map data; when a map is shown, the server receives the device's IP address</li>
+                <li><strong>Android backup service (Google LLC or the device manufacturer)</strong> — stores the system backup of the Application's data (paragraph 3.6)</li>
             </ul>
+            <p>Backups created by the User in the Application are transferred only to where the User saved them; when a cloud storage is used, its service processes the data according to its own rules.</p>
             <p><strong>Important:</strong> Firebase services and Yandex AppMetrica may transfer data to servers outside the Russian Federation, including countries that do not provide an adequate level of protection of personal data. Analytics and crash information are transferred to these services only after the User's consent, which the Application requests separately, before their collection is enabled, with a link to this Policy. The User has the right not to give consent.</p>
             <p>For users from the European Union and California (USA), additional guarantees apply in accordance with GDPR and CCPA respectively. Advertising networks may collect device data, IP address, advertising identifiers (GAID, OAID) for personalizing advertising materials. The User can opt out of personalized advertising by resetting or deleting the advertising ID in the Android settings.</p>
             <p>The Platform passes the buyer's name and email address to the Operator solely for handling requests and refunds for the buyer's orders. The Operator stores these data until the end of the access term for the corresponding Code (for a Code that has not been activated, 24 (twenty-four) months from the date of purchase) and 12 (twelve) months after that, and then deletes them; earlier, upon a justified request of the personal data subject if there is no dispute. The processing of personal data on the Platform's side is governed by the Platform's privacy policy.</p>
@@ -373,6 +383,7 @@
             <p>Customer support requests are stored for 3 (three) years from the date of the last request on the matter.</p>
             <p>Data collected by analytics services and advertising networks is stored by these services in accordance with their rules.</p>
             <p>Other personal data is processed and stored for the entire period of Application use by the User, as well as for the period necessary to comply with the requirements of the legislation of the Russian Federation.</p>
+            <p>Data in a backup is stored until the backup is deleted: in a system backup — according to the rules of the service that stores it, in a backup created by the User — until the User deletes it.</p>
             <p>Upon expiration of the storage period, personal data is subject to destruction or anonymization.</p>
 
             <h3>8. Rights of the Subject of Personal Data</h3>
@@ -417,8 +428,8 @@
             <p>The Operator has the right to make changes to this Privacy Policy. When making changes, the date of the last update is indicated in the current edition. The new edition of the Policy applies to relationships arising after its posting; for processing of data started earlier, changes apply only if they do not worsen the User's position, or with the User's consent. The Operator notifies of a new edition of the Policy in the Application. If a new edition requires new consent for data processing, such consent is requested separately.</p>
 
             <div class="footer">
-                <p><strong>Last Updated:</strong> December 19, 2026<br>
-                    <strong>Document Version:</strong> 1.3</p>
+                <p><strong>Last Updated:</strong> December 28, 2026<br>
+                    <strong>Document Version:</strong> 1.4</p>
                 <p>&copy; 2026 IE Evgeny V. Doikov<br>
                     TIN: 263111454680 | PSRNIP: 326237500086973<br>
                     Krasnodar, Krasnodar Krai, Russia<br>
