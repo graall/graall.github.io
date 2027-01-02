@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Marya">
+  <!-- The crest of the app (drawable ic_crest.xml of the marya repository) on the burgundy of the
+       primary token; the geometry is the drawable's, enlarged by 1.3 to fill the badge. -->
+  <circle cx="32" cy="32" r="32" fill="#6B2029"/>
+  <g transform="translate(32 32) scale(1.3) translate(-32 -32.2)" fill="#F8EDE2" stroke="#F8EDE2"
+     stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32,18 C34.8,21.6 34.8,25.8 32,29.2 C29.2,25.8 29.2,21.6 32,18 Z"/>
+    <path d="M32,46.4 C30.2,43.2 30.2,40.4 32,37.8 C33.8,40.4 33.8,43.2 32,46.4 Z"/>
+    <path fill="none" d="M29.8,33 C25.6,33 22.6,31.4 21.4,28.6 C20.6,26.8 21.8,25.2 23.6,25.6"/>
+    <path fill="none" d="M34.2,33 C38.4,33 41.4,31.4 42.6,28.6 C43.4,26.8 42.2,25.2 40.4,25.6"/>
+    <path fill="none" d="M29.8,33 C27.6,35.2 25.4,35.8 23,35.2 M34.2,33 C36.4,35.2 38.6,35.8 41,35.2"/>
+    <path d="M24.6,27.4 A1.2,1.2 0 1 0 22.2,27.4 A1.2,1.2 0 1 0 24.6,27.4 Z"/>
+    <path d="M41.8,27.4 A1.2,1.2 0 1 0 39.4,27.4 A1.2,1.2 0 1 0 41.8,27.4 Z"/>
+    <path d="M32,30.4 C31,31.4 31,32.6 32,33.6 C33,32.6 33,31.4 32,30.4 Z"/>
+  </g>
+</svg>
